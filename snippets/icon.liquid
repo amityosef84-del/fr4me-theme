@@ -1,0 +1,70 @@
+{%- comment -%}
+  Hairline icon set (1px stroke).
+  Usage: {% render 'icon', name: 'search' %}  Optional: class
+{%- endcomment -%}
+{%- liquid
+  assign cls = 'icon icon-' | append: name
+  if class
+    assign cls = cls | append: ' ' | append: class
+  endif
+-%}
+{%- case name -%}
+  {%- when 'search' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  {%- when 'account' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+  {%- when 'cart' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 8.5h15l-1 12h-13z"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/></svg>
+  {%- when 'menu' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
+  {%- when 'close' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+  {%- when 'arrow' -%}
+    <svg class="{{ cls }} icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h18M15 6l6 6-6 6"/></svg>
+  {%- when 'arrow-back' -%}
+    <svg class="{{ cls }} icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12H3M9 6l-6 6 6 6"/></svg>
+  {%- when 'chevron' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg>
+  {%- when 'plus' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18"/></svg>
+  {%- when 'minus' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h18"/></svg>
+  {%- when 'zoom' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
+  {%- when 'play' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+  {%- when 'filter' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18M6 12h12M10 17h4"/></svg>
+  {%- when 'truck' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M2.5 8.5h17v14h-17zM19.5 13.5h6l4 5v4h-10"/><circle cx="8" cy="23.5" r="2.5"/><circle cx="24" cy="23.5" r="2.5"/></svg>
+  {%- when 'box' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 9.5 16 4l12 5.5v13L16 28 4 22.5z"/><path d="M4 9.5 16 15l12-5.5M16 15v13"/></svg>
+  {%- when 'shield' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.5 5.5 7.5v8c0 6.5 4.5 11 10.5 13 6-2 10.5-6.5 10.5-13v-8z"/><path d="m11.5 16 3.2 3.2 6-6.2"/></svg>
+  {%- when 'pin' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 28.5s-9-8.2-9-15a9 9 0 0 1 18 0c0 6.8-9 15-9 15z"/><circle cx="16" cy="13.5" r="3.2"/></svg>
+  {%- when 'ruler' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M3.5 20.5 20.5 3.5l8 8-17 17z"/><path d="m8 16 2.5 2.5M11.5 12.5l4 4M15 9l2.5 2.5M18.5 5.5l4 4"/></svg>
+  {%- when 'frame' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4.5 4.5h23v23h-23z"/><path d="M9.5 9.5h13v13h-13z"/></svg>
+  {%- when 'leaf' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 26C6 13 14 6 27 5c0 13-7 21-19 21z"/><path d="M6 26 18 14"/></svg>
+  {%- when 'sun' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="5.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></svg>
+  {%- when 'chat' -%}
+    <svg class="{{ cls }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4.5 6.5h23v15h-13l-6 5v-5h-4z"/></svg>
+  {%- when 'whatsapp' -%}
+    <svg class="{{ cls }} icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.39 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  {%- when 'instagram' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+  {%- when 'facebook' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.6V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V13h2.7v8"/></svg>
+  {%- when 'tiktok' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3v12.2a3.3 3.3 0 1 1-3.3-3.3M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>
+  {%- when 'pinterest' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10.5 9.5c0-1.7 1.2-2.8 2.8-2.8 1.8 0 2.8 1.3 2.8 2.8 0 2-1 3.8-2.6 3.8-.9 0-1.5-.7-1.3-1.6M11.5 11 9.5 20"/></svg>
+  {%- when 'youtube' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="0"/><path d="m10 9 5 3-5 3z"/></svg>
+  {%- when 'linkedin' -%}
+    <svg class="{{ cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18"/><path d="M8 10.5V17M8 7.5v.5M11.5 17v-6.5M11.5 13c0-1.5 1-2.5 2.3-2.5 1.3 0 2.2.9 2.2 2.6V17"/></svg>
+{%- endcase -%}

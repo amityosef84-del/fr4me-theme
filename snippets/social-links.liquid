@@ -1,0 +1,18 @@
+{%- liquid
+  assign networks = 'instagram,facebook,tiktok,pinterest,youtube,linkedin' | split: ','
+-%}
+<ul class="social-links list-unstyled" role="list">
+  {%- for network in networks -%}
+    {%- assign key = 'social_' | append: network | append: '_link' -%}
+    {%- assign url = settings[key] -%}
+    {%- if url != blank -%}
+      {%- assign label_key = 'general.social.links.' | append: network -%}
+      <li>
+        <a href="{{ url }}" class="icon-button" target="_blank" rel="noopener">
+          {% render 'icon', name: network %}
+          <span class="visually-hidden">{{ label_key | t }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

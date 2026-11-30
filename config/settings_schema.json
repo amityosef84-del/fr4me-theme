@@ -1,0 +1,369 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "FR4ME",
+    "theme_version": "1.0.0",
+    "theme_author": "FR4ME",
+    "theme_documentation_url": "https://github.com/",
+    "theme_support_url": "https://github.com/"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "By default the FR4ME SVG logo bundled with the theme (assets/fr4me-logo.svg) is used. Upload an image here to replace it."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Header logo (replacement)"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_inverse",
+        "label": "Header logo for transparent header (light version)",
+        "info": "Optional. If empty, the header logo is inverted automatically."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Header logo width (desktop)",
+        "min": 80,
+        "max": 300,
+        "step": 5,
+        "unit": "px",
+        "default": 150
+      },
+      {
+        "type": "range",
+        "id": "logo_width_mobile",
+        "label": "Header logo width (mobile)",
+        "min": 60,
+        "max": 200,
+        "step": 5,
+        "unit": "px",
+        "default": 110
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_footer",
+        "label": "Footer logo (replacement)",
+        "info": "If empty, the full FR4ME lockup with tagline is used."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 × 32px PNG recommended."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "FR4ME is designed in strict black and white. Change these only if the brand evolves."
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_foreground",
+        "label": "Text and lines",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Secondary text",
+        "default": "#5E5E5E"
+      },
+      {
+        "type": "color",
+        "id": "color_line_soft",
+        "label": "Soft divider lines",
+        "default": "#E4E4E4"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Image placeholder / surface",
+        "default": "#F4F4F4"
+      },
+      {
+        "type": "header",
+        "content": "Inverse (dark sections)"
+      },
+      {
+        "type": "color",
+        "id": "color_inverse_background",
+        "label": "Inverse background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_inverse_foreground",
+        "label": "Inverse text",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_source",
+        "label": "Font",
+        "options": [
+          { "value": "bundled", "label": "FR4ME fonts: Jost (Latin) + Heebo (Hebrew)" },
+          { "value": "picker", "label": "Shopify font library (choose below)" }
+        ],
+        "default": "bundled",
+        "info": "The bundled fonts are self-hosted for best performance."
+      },
+      {
+        "type": "font_picker",
+        "id": "type_font_picker",
+        "label": "Font from Shopify library",
+        "default": "helvetica_n4",
+        "visible_if": "{{ settings.font_source == 'picker' }}"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_body",
+        "label": "Body weight",
+        "options": [
+          { "value": "300", "label": "Light (300)" },
+          { "value": "400", "label": "Regular (400)" }
+        ],
+        "default": "300"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_heading",
+        "label": "Heading weight",
+        "options": [
+          { "value": "300", "label": "Light (300)" },
+          { "value": "400", "label": "Regular (400)" }
+        ],
+        "default": "300"
+      },
+      {
+        "type": "range",
+        "id": "font_size_base",
+        "label": "Base font size",
+        "min": 14,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "label_letter_spacing",
+        "label": "Uppercase label letter spacing",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "%",
+        "default": 22,
+        "info": "Percent of the font size (22% = 0.22em)."
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1000,
+        "max": 2000,
+        "step": 50,
+        "unit": "px",
+        "default": 1600
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "label": "Vertical spacing between sections (desktop)",
+        "min": 40,
+        "max": 200,
+        "step": 8,
+        "unit": "px",
+        "default": 120
+      },
+      {
+        "type": "checkbox",
+        "id": "reveal_on_scroll",
+        "label": "Fade in content on scroll",
+        "default": true,
+        "info": "Automatically disabled for visitors who prefer reduced motion."
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image ratio",
+        "options": [
+          { "value": "portrait", "label": "Portrait (4:5)" },
+          { "value": "square", "label": "Square (1:1)" },
+          { "value": "landscape", "label": "Landscape (4:3)" },
+          { "value": "adapt", "label": "Adapt to image" }
+        ],
+        "default": "portrait"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_hover_swap",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_line",
+        "label": "Show product line label above title",
+        "default": true,
+        "info": "Uses the product's line collection (see Product lines)."
+      },
+      {
+        "type": "header",
+        "content": "Badges from product tags"
+      },
+      {
+        "type": "text",
+        "id": "badge_new_tag",
+        "label": "Tag for \"New\" badge",
+        "default": "new"
+      },
+      {
+        "type": "text",
+        "id": "badge_custom_tag",
+        "label": "Tag for \"Custom size available\" badge",
+        "default": "custom-available"
+      }
+    ]
+  },
+  {
+    "name": "Product lines",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A collection is treated as a product line (SE4T, T4BLE, W4LL, …) when its handle starts with this prefix. A collection named \"FR4ME SE4T\" gets the handle \"fr4me-se4t\" automatically. Add new lines without code changes."
+      },
+      {
+        "type": "text",
+        "id": "line_handle_prefix",
+        "label": "Line collection handle prefix",
+        "default": "fr4me-"
+      }
+    ]
+  },
+  {
+    "name": "Variant swatches",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Color swatches use Shopify's native swatch data when available. Otherwise the colors below are used, matched by option value name."
+      },
+      {
+        "type": "text",
+        "id": "swatch_option_names",
+        "label": "Option names shown as swatches",
+        "default": "צבע,Color,Colour,גוון,Finish",
+        "info": "Comma separated."
+      },
+      {
+        "type": "textarea",
+        "id": "swatch_colors",
+        "label": "Powder-coat colors",
+        "default": "שחור: #111111\nשחור מט: #1C1C1C\nלבן: #F7F7F5\nאפור אנתרציט: #383E42\nאפור: #8D9093\nשמנת: #EAE4D6\nחום: #4E3B31\nBlack: #111111\nWhite: #F7F7F5\nAnthracite: #383E42\nGrey: #8D9093\nSand: #D8CDB6",
+        "info": "One per line: Name: #hex"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "default": 0,
+        "info": "In store currency. 0 = free shipping on every order (shows a \"free nationwide shipping\" message)."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "Enable order note",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "WhatsApp",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "whatsapp_enabled",
+        "label": "Show floating WhatsApp button",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number",
+        "info": "International format without + or spaces, e.g. 972501234567"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Prefilled message",
+        "default": "היי FR4ME, אשמח לפרטים נוספים"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram_link", "label": "Instagram", "info": "https://instagram.com/…" },
+      { "type": "text", "id": "social_facebook_link", "label": "Facebook" },
+      { "type": "text", "id": "social_tiktok_link", "label": "TikTok" },
+      { "type": "text", "id": "social_pinterest_link", "label": "Pinterest" },
+      { "type": "text", "id": "social_youtube_link", "label": "YouTube" },
+      { "type": "text", "id": "social_linkedin_link", "label": "LinkedIn" }
+    ]
+  }
+]

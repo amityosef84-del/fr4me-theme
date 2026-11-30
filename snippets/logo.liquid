@@ -1,0 +1,37 @@
+{%- comment -%}
+  Brand logo. Uses the uploaded replacement from theme settings, else the bundled SVG.
+  - variant: 'header' (wordmark) | 'footer' (full lockup with tagline)
+  - eager: true to load eagerly (header)
+{%- endcomment -%}
+{%- liquid
+  if variant == 'footer'
+    assign custom_logo = settings.logo_footer
+    assign asset_name = 'fr4me-logo.svg'
+    assign asset_w = 1728
+    assign asset_h = 608
+  else
+    assign custom_logo = settings.logo
+    assign asset_name = 'fr4me-wordmark.svg'
+    assign asset_w = 1724
+    assign asset_h = 447
+  endif
+  assign loading_mode = 'lazy'
+  if eager
+    assign loading_mode = 'eager'
+  endif
+-%}
+{%- if custom_logo != blank -%}
+  {{- custom_logo | image_url: width: 600 | image_tag: widths: '150, 300, 450, 600', sizes: '300px', loading: loading_mode, class: 'logo__img', alt: shop.name -}}
+  {%- if variant != 'footer' and settings.logo_inverse != blank -%}
+    {{- settings.logo_inverse | image_url: width: 600 | image_tag: widths: '150, 300, 450, 600', sizes: '300px', loading: loading_mode, class: 'logo__img logo__img--inverse', alt: shop.name -}}
+  {%- endif -%}
+{%- else -%}
+  <img
+    class="logo__img logo__img--svg"
+    src="{{ asset_name | asset_url }}"
+    alt="{{ shop.name | escape }}"
+    width="{{ asset_w }}"
+    height="{{ asset_h }}"
+    loading="{{ loading_mode }}"
+  >
+{%- endif -%}

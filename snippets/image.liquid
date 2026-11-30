@@ -1,0 +1,26 @@
+{%- comment -%}
+  Responsive image with srcset.
+  - image: image object (required)
+  - sizes: sizes attribute (default 100vw)
+  - widths: comma list of widths
+  - loading: 'lazy' (default) | 'eager'
+  - preload: true to preload (hero only)
+  - class, alt (fallback to image.alt)
+{%- endcomment -%}
+{%- liquid
+  assign img_sizes = sizes | default: '100vw'
+  assign img_widths = widths | default: '360, 540, 720, 960, 1200, 1500, 1800, 2200, 2800'
+  assign img_loading = loading | default: 'lazy'
+  assign img_alt = alt | default: image.alt | escape
+  assign max_width = image.width
+  if max_width > 3000
+    assign max_width = 3000
+  endif
+-%}
+{%- if preload -%}
+  {{- image | image_url: width: max_width | image_tag: widths: img_widths, sizes: img_sizes, loading: 'eager', fetchpriority: 'high', preload: true, class: class, alt: img_alt -}}
+{%- elsif img_loading == 'eager' -%}
+  {{- image | image_url: width: max_width | image_tag: widths: img_widths, sizes: img_sizes, loading: 'eager', class: class, alt: img_alt -}}
+{%- else -%}
+  {{- image | image_url: width: max_width | image_tag: widths: img_widths, sizes: img_sizes, loading: 'lazy', decoding: 'async', class: class, alt: img_alt -}}
+{%- endif -%}

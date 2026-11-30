@@ -1,0 +1,37 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "logo_width": 150,
+      "logo_width_mobile": 110,
+      "color_background": "#FFFFFF",
+      "color_foreground": "#000000",
+      "color_muted": "#5E5E5E",
+      "color_line_soft": "#E4E4E4",
+      "color_surface": "#F4F4F4",
+      "color_inverse_background": "#000000",
+      "color_inverse_foreground": "#FFFFFF",
+      "font_source": "bundled",
+      "font_weight_body": "300",
+      "font_weight_heading": "300",
+      "font_size_base": 16,
+      "heading_scale": 100,
+      "label_letter_spacing": 22,
+      "page_width": 1600,
+      "section_spacing": 120,
+      "reveal_on_scroll": true,
+      "card_image_ratio": "portrait",
+      "card_hover_swap": true,
+      "card_show_line": true,
+      "badge_new_tag": "new",
+      "badge_custom_tag": "custom-available",
+      "line_handle_prefix": "fr4me-",
+      "cart_type": "drawer",
+      "free_shipping_threshold": 0,
+      "show_cart_note": true,
+      "whatsapp_enabled": true,
+      "whatsapp_number": "",
+      "whatsapp_message": "היי FR4ME, אשמח לפרטים נוספים"
+    }
+  }
+}
