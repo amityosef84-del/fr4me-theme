@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-banner",
+      "settings": {
+        "eyebrow": "FR4ME",
+        "show_description": true,
+        "show_image": false,
+        "full_bleed": true,
+        "menu": ""
+      }
+    },
+    "product_grid": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    },
+    "custom_cta": {
+      "type": "cta-band",
+      "settings": {
+        "style": "frame",
+        "eyebrow": "MADE TO MEASURE",
+        "heading": "לא מצאתם את המידה?",
+        "text": "<p>נייצר עבורכם בדיוק את מה שהחלל צריך.</p>",
+        "button_label": "לעיצוב בהתאמה אישית",
+        "button_link": "shopify://pages/custom",
+        "show_whatsapp": false,
+        "spacing": "tight"
+      }
+    }
+  },
+  "order": ["banner", "product_grid", "custom_cta"]
+}

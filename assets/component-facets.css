@@ -1,0 +1,42 @@
+.main-collection { display: block; padding-block-end: var(--section-spacing); }
+.facets__toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 12px;
+  border-block: var(--line-soft);
+  margin-block-end: 16px;
+}
+.facets__toolbar-start { display: flex; align-items: center; gap: 24px; }
+.facets__open {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  font-size: 0.72rem; font-weight: var(--font-weight-strong);
+  letter-spacing: var(--label-spacing); text-transform: uppercase;
+}
+.facets__count { font-size: 0.85rem; }
+@media (max-width: 749px) { .facets__count { display: none; } }
+.facets__sort .select__select {
+  min-height: 44px; border: 0; padding-inline-start: 0;
+  font-size: 0.85rem; background: transparent;
+}
+.facets__active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-end: 24px; }
+.facets__active:empty { display: none; }
+.facets__pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border: var(--line-soft); font-size: 0.8rem;
+}
+.facets__pill:hover { border-color: var(--color-fg); }
+.facets__pill .icon { width: 10px; height: 10px; }
+.facets__clear { font-size: 0.8rem; text-decoration: underline; text-underline-offset: 0.25em; margin-inline-start: 8px; }
+
+.facets-drawer .drawer__panel { width: min(92vw, 400px); }
+.facets__list { display: grid; gap: 12px; }
+.facets__list--swatch { grid-template-columns: 1fr 1fr; }
+.facets__option { font-size: 0.9rem; }
+.facets__option.is-disabled { opacity: 0.4; cursor: not-allowed; }
+.facets__option-count { font-size: 0.8rem; }
+.facets__swatch { width: 18px; height: 18px; border: var(--line-soft); background-size: cover; flex: none; }
+.facets__price { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border: 0; padding: 0; }
+.facets__footer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.facets__footer .button { padding-inline: 12px; }
+
+facets-container.is-loading .main-collection__results { opacity: 0.4; pointer-events: none; transition: opacity var(--duration-fast); }
+.main-collection__empty { display: grid; gap: 24px; justify-items: center; text-align: center; padding-block: 80px; }

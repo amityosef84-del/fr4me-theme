@@ -1,0 +1,71 @@
+{%- style -%}
+  .collection-banner { padding-block: clamp(40px, 6vw, 88px) clamp(24px, 3vw, 40px); }
+  .collection-banner__heading { display: grid; gap: 16px; justify-items: center; text-align: center; }
+  .collection-banner__description { max-width: 560px; color: var(--color-muted); }
+  .collection-banner__media { margin-block-start: clamp(32px, 5vw, 64px); }
+  .collection-banner__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-block-start: 28px; }
+  .collection-banner__nav a {
+    padding: 10px 18px; border: var(--line-soft);
+    font-size: 0.68rem; font-weight: var(--font-weight-strong); letter-spacing: var(--label-spacing); text-transform: uppercase;
+    transition: border-color var(--duration-fast);
+  }
+  .collection-banner__nav a:hover, .collection-banner__nav a[aria-current='page'] { border-color: var(--color-fg); }
+{%- endstyle -%}
+
+{%- liquid
+  assign banner_image = section.settings.image | default: collection.image
+-%}
+<div class="collection-banner">
+  <div class="page-width">
+    <div class="collection-banner__heading reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="label text-muted">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="h1">{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="rte collection-banner__description">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.menu != blank -%}
+      <nav class="collection-banner__nav" aria-label="{{ 'collections.general.lines_nav' | t }}">
+        {%- for link in section.settings.menu.links -%}
+          <a
+            href="{{ link.url }}"
+            {% if link.current or link.url == collection.url %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- link.title | escape -}}
+          </a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_image and banner_image != blank -%}
+    <div class="collection-banner__media media ratio-wide{% unless section.settings.full_bleed %} page-width{% endunless %}">
+      {% render 'image', image: banner_image, sizes: '100vw', loading: 'eager' %}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "class": "section-collection-banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "FR4ME" },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "Show collection image", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Override image" },
+    { "type": "checkbox", "id": "full_bleed", "label": "Image full width", "default": true },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Line navigation menu",
+      "info": "Optional. e.g. a menu with SE4T / T4BLE / W4LL to switch between lines."
+    }
+  ]
+}
+{% endschema %}

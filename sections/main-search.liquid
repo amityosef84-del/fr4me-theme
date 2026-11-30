@@ -1,0 +1,82 @@
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+
+{%- paginate search.results by 24 -%}
+  <div class="page-width spacing-tight main-search">
+    <div class="main-search__header">
+      <h1 class="h1 text-center page-title">{{ 'general.search.title' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="main-search__form">
+        <label class="visually-hidden" for="MainSearchInput">{{ 'general.search.title' | t }}</label>
+        <input
+          id="MainSearchInput"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          class="main-search__input"
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="icon-button">
+          {% render 'icon', name: 'search' %}
+          <span class="visually-hidden">{{ 'general.search.submit' | t }}</span>
+        </button>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      <facets-container class="main-collection" data-section-id="{{ section.id }}">
+        {% render 'facets',
+          results: search,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting,
+          product_count: search.results_count,
+          section_id: section.id
+        %}
+        <div class="main-collection__results" data-facets-region="grid">
+          {%- if search.results_count == 0 -%}
+            <div class="main-collection__empty">
+              <p class="h3">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+            </div>
+          {%- else -%}
+            <ul class="grid list-unstyled" role="list" style="--cols-desktop: 4; --cols-tablet: 3; --cols-mobile: 2;">
+              {%- for item in search.results -%}
+                <li class="reveal">
+                  {%- case item.object_type -%}
+                    {%- when 'product' -%}
+                      {% render 'product-card', product: item, heading_tag: 'h2' %}
+                    {%- else -%}
+                      <a href="{{ item.url }}" class="search-result-text">
+                        <h2 class="h4">{{ item.title | escape }}</h2>
+                        <p class="text-muted text-small">{{ item.content | strip_html | truncatewords: 20 }}</p>
+                      </a>
+                  {%- endcase -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+            {% render 'pagination', paginate: paginate %}
+          {%- endif -%}
+        </div>
+      </facets-container>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{%- style -%}
+  .main-search__form { display: flex; align-items: center; max-width: 640px; margin: 0 auto 48px; border-block-end: var(--line); }
+  .main-search__input { flex: 1; min-width: 0; min-height: 56px; border: 0; background: transparent; font-size: 1.2rem; }
+  .main-search__input:focus-visible { outline: none; }
+  .main-search__form:focus-within { outline: 1px solid var(--color-fg); outline-offset: 4px; }
+  .search-result-text { display: grid; gap: 8px; padding: 24px; border: var(--line-soft); height: 100%; }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Search results",
+  "class": "section-main-search",
+  "settings": [
+    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filtering", "default": true },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true }
+  ]
+}
+{% endschema %}
