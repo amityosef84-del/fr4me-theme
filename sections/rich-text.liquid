@@ -1,3 +1,4 @@
+{%- assign h1_done = false -%}
 <section class="rich-text-section spacing-{{ section.settings.spacing }}{% if section.settings.inverse %} color-inverse{% endif %}{% if section.settings.line_top %} has-line-top{% endif %}">
   <div class="page-width page-width--narrow">
     <div class="rich-text{% if section.settings.alignment == 'start' %} rich-text--start{% endif %} reveal">
@@ -6,7 +7,7 @@
           {%- when 'eyebrow' -%}
             <p class="label" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
           {%- when 'heading' -%}
-            {%- if section.index == 1 and h1_done == nil -%}
+            {%- if section.index == 1 and h1_done == false -%}
               {%- assign h1_done = true -%}
               <h1 class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h1>
             {%- else -%}

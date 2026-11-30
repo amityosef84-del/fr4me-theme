@@ -13,7 +13,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ 'gift_cards.issued.title' | t: value: gift_card.balance | money }} · {{ shop.name }}</title>
+    {%- assign balance = gift_card.balance | money -%}
+    <title>{{ 'gift_cards.issued.title' | t: value: balance }} · {{ shop.name }}</title>
     {{ content_for_header }}
     {% render 'theme-styles' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}

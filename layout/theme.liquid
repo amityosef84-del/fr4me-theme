@@ -33,12 +33,14 @@
     {% render 'meta-tags' %}
 
     {%- if settings.font_source == 'bundled' -%}
+      {%- assign font_body_latin = 'jost-latin-' | append: settings.font_weight_body | append: '-normal.woff2' -%}
       {%- if text_dir == 'rtl' -%}
-        <link rel="preload" href="{{ 'heebo-hebrew-' | append: settings.font_weight_body | append: '-normal.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+        {%- assign font_body_hebrew = 'heebo-hebrew-' | append: settings.font_weight_body | append: '-normal.woff2' -%}
+        {{ font_body_hebrew | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
       {%- endif -%}
-      <link rel="preload" href="{{ 'jost-latin-' | append: settings.font_weight_body | append: '-normal.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+      {{ font_body_latin | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- else -%}
-      <link rel="preload" as="font" href="{{ settings.type_font_picker | font_url }}" type="font/woff2" crossorigin>
+      {{ settings.type_font_picker | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- endif -%}
 
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,363 @@
+{
+  "accessibility": {
+    "skip_to_content": "דילוג לתוכן",
+    "loading": "טוען…"
+  },
+  "blogs": {
+    "article": {
+      "back_to_blog": "חזרה ל{{ title }}"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "סל קניות",
+      "close": "סגירת הסל",
+      "empty": "הסל שלך ריק",
+      "continue_shopping": "להמשך קנייה",
+      "checkout": "לתשלום",
+      "view_cart": "צפייה בסל",
+      "subtotal": "סכום ביניים",
+      "note": "הערה להזמנה",
+      "note_placeholder": "הוראות מיוחדות למשלוח או להזמנה",
+      "remove": "הסרה",
+      "update": "עדכון",
+      "added": "נוסף לסל",
+      "error": "משהו השתבש. נסו שוב.",
+      "taxes_and_shipping_at_checkout": "מע״מ ומשלוח יחושבו בתשלום",
+      "taxes_included_shipping_at_checkout": "המחירים כוללים מע״מ. משלוח יחושב בתשלום.",
+      "login_prompt_html": "יש לך חשבון? <a href=\"{{ link }}\">התחברות</a> לתשלום מהיר יותר.",
+      "item_count": {
+        "one": "פריט אחד",
+        "two": "{{ count }} פריטים",
+        "many": "{{ count }} פריטים",
+        "other": "{{ count }} פריטים"
+      }
+    },
+    "free_shipping": {
+      "always": "משלוח חינם לכל הארץ",
+      "remaining_html": "עוד <strong>{{ amount }}</strong> למשלוח חינם",
+      "reached": "מגיע לך משלוח חינם",
+      "progress": "התקדמות למשלוח חינם"
+    }
+  },
+  "collections": {
+    "general": {
+      "empty": "אין עדיין מוצרים בקולקציה הזו",
+      "no_matches": "אין מוצרים שמתאימים לסינון",
+      "lines_nav": "קווי מוצרים",
+      "product_count": {
+        "zero": "אין מוצרים",
+        "one": "מוצר אחד",
+        "two": "{{ count }} מוצרים",
+        "many": "{{ count }} מוצרים",
+        "other": "{{ count }} מוצרים"
+      }
+    },
+    "filters": {
+      "title": "סינון",
+      "close": "סגירת הסינון",
+      "apply": "הצגת תוצאות",
+      "clear_all": "ניקוי הכול",
+      "remove": "הסרת סינון",
+      "from": "מ-",
+      "to": "עד"
+    },
+    "sorting": {
+      "title": "מיון"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "שם",
+      "email": "אימייל",
+      "phone": "טלפון",
+      "comment": "הודעה",
+      "send": "שליחה",
+      "post_success": "תודה! נחזור אליכם בהקדם.",
+      "address": "כתובת",
+      "hours": "שעות פעילות"
+    }
+  },
+  "custom_design": {
+    "form": {
+      "name": "שם מלא",
+      "phone": "טלפון",
+      "email": "אימייל",
+      "city": "עיר",
+      "product_type": "סוג מוצר",
+      "choose": "בחירה",
+      "dimensions": "מידות",
+      "dimensions_placeholder": "רוחב × עומק × גובה בס״מ",
+      "notes": "הערות",
+      "notes_placeholder": "צבע, חומר, שימוש בפנים או בחוץ, קישור לתמונה…",
+      "submit": "שליחת בקשה",
+      "request_type": "סוג פנייה",
+      "request_type_value": "עיצוב בהתאמה אישית",
+      "prefill": "מוצר: [product]"
+    }
+  },
+  "customer": {
+    "log_in": "התחברות",
+    "log_out": "התנתקות",
+    "account": {
+      "title": "החשבון שלי",
+      "details": "פרטי החשבון",
+      "view_addresses": "כתובות",
+      "return": "חזרה לחשבון"
+    },
+    "orders": {
+      "title": "היסטוריית הזמנות",
+      "order_number": "הזמנה",
+      "date": "תאריך",
+      "fulfillment_status": "סטטוס",
+      "total": "סה״כ",
+      "none": "עדיין לא ביצעת הזמנות."
+    },
+    "order": {
+      "title": "הזמנה {{ name }}",
+      "cancelled": "ההזמנה בוטלה ב-{{ date }}",
+      "product": "מוצר",
+      "quantity": "כמות",
+      "total": "סה״כ",
+      "subtotal": "סכום ביניים",
+      "shipping": "משלוח",
+      "track": "מעקב משלוח",
+      "shipping_address": "כתובת למשלוח",
+      "billing_address": "כתובת לחיוב"
+    },
+    "addresses": {
+      "title": "הכתובות שלי",
+      "add_new": "הוספת כתובת",
+      "edit": "עריכה",
+      "delete": "מחיקה",
+      "default": "ברירת מחדל",
+      "first_name": "שם פרטי",
+      "last_name": "שם משפחה",
+      "address1": "כתובת",
+      "address2": "דירה, קומה, כניסה",
+      "city": "עיר",
+      "zip": "מיקוד",
+      "country": "מדינה",
+      "phone": "טלפון",
+      "set_default": "הגדרה ככתובת ברירת מחדל",
+      "save": "שמירה"
+    },
+    "login_page": {
+      "title": "התחברות",
+      "email": "אימייל",
+      "password": "סיסמה",
+      "sign_in": "כניסה",
+      "forgot_password": "שכחת סיסמה?",
+      "guest_continue": "המשך כאורח"
+    },
+    "recover_password": {
+      "title": "איפוס סיסמה",
+      "subtext": "נשלח אליך אימייל לאיפוס הסיסמה.",
+      "submit": "שליחה",
+      "cancel": "ביטול",
+      "success": "שלחנו אליך אימייל עם קישור לעדכון הסיסמה."
+    },
+    "register": {
+      "title": "יצירת חשבון",
+      "first_name": "שם פרטי",
+      "last_name": "שם משפחה",
+      "email": "אימייל",
+      "password": "סיסמה",
+      "accepts_marketing": "אשמח לקבל עדכונים על קולקציות חדשות",
+      "submit": "יצירת חשבון"
+    },
+    "activate_account": {
+      "title": "הפעלת חשבון",
+      "subtext": "בחרו סיסמה כדי להפעיל את החשבון.",
+      "password": "סיסמה",
+      "password_confirm": "אימות סיסמה",
+      "submit": "הפעלת חשבון",
+      "cancel": "סירוב להזמנה"
+    },
+    "reset_password": {
+      "title": "איפוס סיסמה",
+      "subtext": "הזינו סיסמה חדשה.",
+      "password": "סיסמה",
+      "password_confirm": "אימות סיסמה",
+      "submit": "איפוס סיסמה"
+    }
+  },
+  "general": {
+    "actions": {
+      "view_all": "לכל המוצרים",
+      "continue_shopping": "להמשך קנייה",
+      "home": "לעמוד הבית"
+    },
+    "announcement": {
+      "label": "הודעות",
+      "previous": "ההודעה הקודמת",
+      "next": "ההודעה הבאה"
+    },
+    "localization": {
+      "language": "שפה",
+      "country": "מדינה ומטבע",
+      "update": "עדכון"
+    },
+    "navigation": {
+      "main": "ניווט ראשי",
+      "menu": "תפריט",
+      "open_menu": "פתיחת התפריט",
+      "close_menu": "סגירת התפריט",
+      "view_all": "הכול"
+    },
+    "pagination": {
+      "label": "ניווט בין עמודים",
+      "page": "עמוד {{ number }}",
+      "previous": "העמוד הקודם",
+      "next": "העמוד הבא"
+    },
+    "payment": {
+      "methods": "אמצעי תשלום"
+    },
+    "search": {
+      "title": "חיפוש",
+      "open": "פתיחת החיפוש",
+      "close": "סגירת החיפוש",
+      "submit": "חיפוש",
+      "placeholder": "מה מחפשים?",
+      "products": "מוצרים",
+      "pages_and_collections": "עמודים וקולקציות",
+      "no_results": "לא נמצאו תוצאות עבור „{{ terms }}”",
+      "view_all": "כל התוצאות עבור „{{ terms }}”",
+      "results_count": {
+        "zero": "אין תוצאות עבור {{ terms }}",
+        "one": "תוצאה אחת עבור {{ terms }}",
+        "two": "{{ count }} תוצאות עבור {{ terms }}",
+        "many": "{{ count }} תוצאות עבור {{ terms }}",
+        "other": "{{ count }} תוצאות עבור {{ terms }}"
+      }
+    },
+    "whatsapp": {
+      "label": "שיחה בוואטסאפ",
+      "cta": "דברו איתנו בוואטסאפ"
+    },
+    "social": {
+      "links": {
+        "instagram": "FR4ME באינסטגרם",
+        "facebook": "FR4ME בפייסבוק",
+        "tiktok": "FR4ME בטיקטוק",
+        "pinterest": "FR4ME בפינטרסט",
+        "youtube": "FR4ME ביוטיוב",
+        "linkedin": "FR4ME בלינקדאין"
+      }
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "שובר מתנה בשווי {{ value }}",
+      "subtext": "שובר המתנה שלך",
+      "code": "קוד השובר",
+      "expired": "פג תוקף",
+      "shop_link": "לחנות",
+      "print": "הדפסה",
+      "add_to_apple_wallet": "הוספה ל-Apple Wallet"
+    }
+  },
+  "newsletter": {
+    "label": "אימייל",
+    "placeholder": "כתובת אימייל",
+    "button": "הרשמה",
+    "success": "תודה על ההרשמה."
+  },
+  "products": {
+    "badges": {
+      "new": "חדש",
+      "custom_available": "ניתן בהתאמה אישית"
+    },
+    "product": {
+      "add_to_cart": "הוספה לסל",
+      "sold_out": "אזל מהמלאי",
+      "unavailable": "לא זמין",
+      "unavailable_value": "לא זמין",
+      "placeholder_title": "שם המוצר",
+      "taxes_included": "כולל מע״מ",
+      "taxes_excluded": "לא כולל מע״מ",
+      "price": {
+        "regular_price": "מחיר רגיל",
+        "sale_price": "מחיר מבצע",
+        "from_price_html": "החל מ-{{ price }}"
+      },
+      "quantity": {
+        "label": "כמות",
+        "decrease": "הפחתת כמות של {{ product }}",
+        "increase": "הגדלת כמות של {{ product }}"
+      },
+      "media": {
+        "gallery": "גלריית תמונות",
+        "open_zoom": "הגדלת תמונה {{ index }}",
+        "load_image": "הצגת תמונה {{ index }}",
+        "previous": "התמונה הקודמת",
+        "next": "התמונה הבאה",
+        "zoom": "תצוגה מוגדלת",
+        "close_zoom": "סגירת התצוגה המוגדלת"
+      }
+    },
+    "inventory": {
+      "in_stock": "במלאי, מוכן למשלוח",
+      "made_to_order": "מיוצר בהזמנה",
+      "out_of_stock": "אזל מהמלאי",
+      "lead_time": "זמן אספקה: {{ time }}",
+      "low_stock": {
+        "one": "נותר פריט אחד במלאי",
+        "two": "נותרו {{ count }} במלאי",
+        "many": "נותרו {{ count }} במלאי",
+        "other": "נותרו {{ count }} במלאי"
+      }
+    },
+    "specs": {
+      "width": "רוחב",
+      "depth": "עומק",
+      "height": "גובה",
+      "weight": "משקל",
+      "width_short": "ר׳",
+      "depth_short": "ע׳",
+      "height_short": "ג׳",
+      "material": "חומר",
+      "finish": "גימור",
+      "indoor_outdoor": "שימוש",
+      "usage_indoor": "פנים",
+      "usage_outdoor": "חוץ",
+      "usage_both": "פנים וחוץ",
+      "drawing": "שרטוט מידות"
+    },
+    "tabs": {
+      "description": "תיאור",
+      "dimensions": "מידות",
+      "materials": "חומרים וגימור",
+      "shipping": "משלוח ואספקה",
+      "care": "טיפול ותחזוקה",
+      "warranty": "אחריות",
+      "custom": "מידע נוסף"
+    },
+    "units": {
+      "cm": "ס״מ",
+      "mm": "מ״מ",
+      "m": "מ׳",
+      "in": "אינץ׳",
+      "ft": "רגל",
+      "yd": "יארד",
+      "kg": "ק״ג",
+      "g": "גרם",
+      "lb": "ליברה",
+      "oz": "אונקיה",
+      "l": "ליטר",
+      "ml": "מ״ל"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "העמוד לא נמצא",
+      "subtext": "ייתכן שהקישור שגוי או שהעמוד הוסר."
+    },
+    "password": {
+      "enter_using_password": "כניסה עם סיסמה",
+      "password": "סיסמה",
+      "enter": "כניסה"
+    }
+  }
+}
