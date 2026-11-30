@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "g_shipping": { "type": "group", "settings": { "title": "משלוח והתקנה" } },
+        "q1": { "type": "question", "settings": { "question": "האם המשלוח באמת חינם לכל הארץ?", "answer": "<p>כן. המשלוח עד הבית כלול במחיר, לכל כתובת בישראל.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "צריך להרכיב או להתקין משהו?", "answer": "<p>לא. מוצרי FR4ME מגיעים מוכנים לשימוש. מחיצות המשרבייה עומדות בפני עצמן ואינן דורשות קידוח או עיגון לקיר.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "כמה זמן לוקח המשלוח?", "answer": "<p>מוצרים מהמלאי נשלחים תוך 5–10 ימי עסקים. זמן האספקה של כל מוצר מופיע בעמוד המוצר.</p>" } },
+        "g_product": { "type": "group", "settings": { "title": "מוצרים וחומרים" } },
+        "q4": { "type": "question", "settings": { "question": "אפשר להשאיר את הרהיטים בחוץ כל השנה?", "answer": "<p>מוצרים המסומנים לשימוש חוץ עשויים אלומיניום בצביעה בתנור ועמידים לשמש ולגשם. מומלץ לנקות מדי פעם במים וסבון עדין.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "אפשר להזמין במידה או בצבע אחר?", "answer": "<p>כן. מלאו את טופס העיצוב בהתאמה אישית או שלחו לנו הודעת וואטסאפ, ונחזור אליכם עם הצעה.</p>" } },
+        "g_warranty": { "type": "group", "settings": { "title": "אחריות והחזרות" } },
+        "q6": { "type": "question", "settings": { "question": "מה כוללת האחריות?", "answer": "<p>האחריות כוללת את שלד האלומיניום ואת הצביעה. פרטים מלאים בדף מדיניות האחריות.</p>" } }
+      },
+      "block_order": ["g_shipping", "q1", "q2", "q3", "g_product", "q4", "q5", "g_warranty", "q6"],
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "שאלות נפוצות",
+        "intro": "",
+        "cta_text": "לא מצאתם תשובה?",
+        "cta_label": "דברו איתנו",
+        "cta_link": "shopify://pages/contact",
+        "structured_data": true
+      }
+    }
+  },
+  "order": ["faq"]
+}

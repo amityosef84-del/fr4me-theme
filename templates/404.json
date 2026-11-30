@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": { "type": "main-404", "settings": {} },
+    "featured": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "SELECTED",
+        "heading": "אולי תמצאו כאן",
+        "collection": "all",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "spacing": "default",
+        "line_top": true
+      }
+    }
+  },
+  "order": ["main", "featured"]
+}

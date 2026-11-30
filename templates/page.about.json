@@ -1,0 +1,102 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "media_type": "image",
+        "overlay_opacity": 30,
+        "height": "large",
+        "content_position": "bottom-start",
+        "show_scroll_line": true,
+        "eyebrow": "ABOUT FR4ME",
+        "heading": "מסגרת. חומר. שקט.",
+        "subheading": "FR4ME נולד מתוך מפעל אלומיניום ישראלי, כדי להביא את הדיוק של אדריכלות אל תוך הבית.",
+        "button_label": "",
+        "button_link": "",
+        "button_label_2": "",
+        "button_link_2": ""
+      }
+    },
+    "story": {
+      "type": "rich-text",
+      "blocks": {
+        "eyebrow": { "type": "eyebrow", "settings": { "text": "THE STORY" } },
+        "heading": { "type": "heading", "settings": { "heading": "פחות, אבל מדויק", "size": "h1" } },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>FR4ME הוא מותג של חפצי בית מאלומיניום: פינות ישיבה, שולחנות ומחיצות משרבייה, לפנים ולחוץ. כל מוצר מתחיל בקו אחד, במסגרת, ונבנה סביבה בלי עודף.</p><p>אנחנו מאמינים שרהיט טוב צריך להיות פשוט להזמנה, להגיע עד הבית מוכן לשימוש, ולהישאר יפה שנים.</p>"
+          }
+        }
+      },
+      "block_order": ["eyebrow", "heading", "text"],
+      "settings": { "alignment": "center", "inverse": false, "line_top": false, "spacing": "default" }
+    },
+    "nova": {
+      "type": "image-with-text",
+      "settings": {
+        "image_position": "end",
+        "image_ratio": "portrait",
+        "full_bleed": true,
+        "inverse": true,
+        "eyebrow": "HERITAGE",
+        "heading": "מבית נובה עיצוב באלומיניום",
+        "text": "<p>מאחורי FR4ME עומדת נובה, יצרנית אלומיניום ישראלית ותיקה שמתמחה בעבודות אדריכליות: חיפויים, מעקות, פרגולות ומשרביות לפרויקטים ברחבי הארץ.</p><p>את אותו ידע, את אותם אנשי מקצוע ואת אותו מפעל אנחנו מביאים עכשיו אל המוצרים לבית.</p>",
+        "caption": "מפעל נובה · ישראל",
+        "button_label": "",
+        "button_link": "",
+        "spacing": "none"
+      }
+    },
+    "factory": {
+      "type": "image-grid",
+      "blocks": {
+        "f1": { "type": "image", "settings": { "alt": "", "link": "" } },
+        "f2": { "type": "image", "settings": { "alt": "", "link": "" } },
+        "f3": { "type": "image", "settings": { "alt": "", "link": "" } }
+      },
+      "block_order": ["f1", "f2", "f3"],
+      "settings": {
+        "eyebrow": "THE FACTORY",
+        "heading": "איפה זה נעשה",
+        "handle": "",
+        "profile_link": "",
+        "columns": 3,
+        "spacing": "default",
+        "line_top": false
+      }
+    },
+    "values": {
+      "type": "text-columns",
+      "blocks": {
+        "v1": { "type": "column", "settings": { "title": "חומר אחד", "text": "<p>אלומיניום בלבד. קל, חזק, ממוחזר ועמיד לשנים.</p>" } },
+        "v2": { "type": "column", "settings": { "title": "ייצור מקומי", "text": "<p>כל מוצר מיוצר בישראל, במפעל של נובה, תחת עין אחת.</p>" } },
+        "v3": { "type": "column", "settings": { "title": "פשטות", "text": "<p>בלי התקנה, בלי הרכבה, בלי רעש. מגיע מוכן לחיים.</p>" } },
+        "v4": { "type": "column", "settings": { "title": "לשנים", "text": "<p>צביעה בתנור וחיבורים מרותכים, כדי שיחזיק מעמד בפנים ובחוץ.</p>" } }
+      },
+      "block_order": ["v1", "v2", "v3", "v4"],
+      "settings": {
+        "eyebrow": "VALUES",
+        "heading": "מה מנחה אותנו",
+        "show_numbers": true,
+        "inverse": false,
+        "line_top": true,
+        "spacing": "default"
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "style": "frame",
+        "eyebrow": "MADE TO MEASURE",
+        "heading": "יש לכם חלל מיוחד?",
+        "text": "<p>נתכנן ונייצר עבורכם בדיוק את מה שהוא צריך.</p>",
+        "button_label": "לעיצוב בהתאמה אישית",
+        "button_link": "shopify://pages/custom",
+        "show_whatsapp": true,
+        "spacing": "default"
+      }
+    }
+  },
+  "order": ["hero", "story", "nova", "factory", "values", "cta"]
+}

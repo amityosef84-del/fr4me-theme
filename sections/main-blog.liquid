@@ -1,0 +1,39 @@
+<div class="main-blog page-width spacing-default">
+  <h1 class="h1 page-title text-center">{{ blog.title | escape }}</h1>
+  {%- paginate blog.articles by 12 -%}
+    <ul class="grid list-unstyled" role="list" style="--cols-desktop: 3; --cols-mobile: 1;">
+      {%- for article in blog.articles -%}
+        <li class="reveal">
+          <a href="{{ article.url }}" class="article-card">
+            <div class="media ratio-landscape">
+              {%- if article.image -%}
+                {% render 'image', image: article.image, sizes: '(min-width: 750px) 33vw, 100vw' %}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <p class="label text-muted article-card__date">{{ article.published_at | time_tag: format: 'date' }}</p>
+            <h2 class="h4">{{ article.title | escape }}</h2>
+            {%- if article.excerpt != blank -%}
+              <p class="text-muted text-small">{{ article.excerpt | strip_html | truncatewords: 24 }}</p>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+
+{%- style -%}
+  .article-card { display: grid; gap: 10px; }
+  .article-card .media { margin-block-end: 8px; }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "class": "section-main-blog",
+  "settings": []
+}
+{% endschema %}

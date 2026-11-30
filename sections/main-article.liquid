@@ -1,0 +1,35 @@
+<article class="main-article spacing-default">
+  <div class="page-width page-width--narrow">
+    <header class="text-center stack" style="--stack-space: 16px;">
+      <p class="label text-muted">{{ article.published_at | time_tag: format: 'date' }}</p>
+      <h1 class="h1">{{ article.title | escape }}</h1>
+    </header>
+  </div>
+  {%- if article.image -%}
+    <div class="page-width main-article__image">
+      <div class="media ratio-wide">
+        {% render 'image', image: article.image, sizes: '100vw', loading: 'eager' %}
+      </div>
+    </div>
+  {%- endif -%}
+  <div class="page-width page-width--narrow">
+    <div class="rte main-article__content">{{ article.content }}</div>
+    <a href="{{ blog.url }}" class="link main-article__back">
+      {% render 'icon', name: 'arrow-back' %}
+      {{ 'blogs.article.back_to_blog' | t: title: blog.title }}
+    </a>
+  </div>
+</article>
+
+{%- style -%}
+  .main-article__image { margin-block: 48px; }
+  .main-article__content { margin-block: 48px; }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Blog post",
+  "class": "section-main-article",
+  "settings": []
+}
+{% endschema %}

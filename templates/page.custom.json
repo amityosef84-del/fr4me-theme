@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "media_type": "image",
+        "overlay_opacity": 30,
+        "height": "medium",
+        "content_position": "bottom-start",
+        "show_scroll_line": false,
+        "eyebrow": "MADE TO MEASURE",
+        "heading": "בדיוק במידה שלכם",
+        "subheading": "כל מוצר FR4ME יכול להיות מיוצר במידות, בצבע ובתצורה אחרים.",
+        "button_label": "",
+        "button_link": "",
+        "button_label_2": "",
+        "button_link_2": ""
+      }
+    },
+    "form": {
+      "type": "custom-design-form",
+      "blocks": {
+        "step_1": { "type": "step", "settings": { "title": "שולחים פרטים", "text": "מידות, צבע ותמונה של החלל." } },
+        "step_2": { "type": "step", "settings": { "title": "מקבלים הצעה", "text": "סקיצה ומחיר תוך יומיים עסקים." } },
+        "step_3": { "type": "step", "settings": { "title": "ייצור ומשלוח", "text": "מיוצר במפעל נובה ומגיע עד הבית." } }
+      },
+      "block_order": ["step_1", "step_2", "step_3"],
+      "settings": {
+        "eyebrow": "MADE TO MEASURE",
+        "heading": "ספרו לנו מה אתם צריכים",
+        "text": "<p>צריכים מחיצה ברוחב מדויק, שולחן ארוך יותר או פינת ישיבה בצבע אחר? מלאו את הפרטים ונחזור אליכם עם הצעה תוך יומיים עסקים.</p>",
+        "product_types": "פינת ישיבה\nשולחן\nמחיצת משרבייה\nאחר",
+        "privacy_text": "הפרטים ישמשו אותנו רק כדי לחזור אליכם בנוגע לפנייה.",
+        "success_heading": "תודה, קיבלנו.",
+        "success_text": "נחזור אליכם בהקדם עם הצעה.",
+        "show_whatsapp": true,
+        "whatsapp_text": "מעדיפים לשלוח תמונות ומידות בוואטסאפ?",
+        "whatsapp_message": "היי FR4ME, אשמח להצעה לעיצוב בהתאמה אישית"
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "ruler", "title": "כל מידה", "text": "לפי החלל שלכם" } },
+        "t2": { "type": "item", "settings": { "icon": "frame", "title": "כל צבע", "text": "מגוון גוונים בצביעה בתנור" } },
+        "t3": { "type": "item", "settings": { "icon": "pin", "title": "מיוצר בישראל", "text": "במפעל נובה" } },
+        "t4": { "type": "item", "settings": { "icon": "truck", "title": "עד הבית", "text": "משלוח לכל הארץ" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": { "inverse": false, "spacing": "tight" }
+    }
+  },
+  "order": ["hero", "form", "trust"]
+}
