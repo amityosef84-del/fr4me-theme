@@ -1,0 +1,129 @@
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign featured = section.settings.collection
+  assign limit = section.settings.products_to_show
+  assign cols = section.settings.columns_desktop
+  assign sizes = '(min-width: 1100px) calc(100vw / ' | append: cols | append: '), (min-width: 750px) 33vw, 50vw'
+-%}
+
+<section class="featured-products spacing-{{ section.settings.spacing }}{% if section.settings.line_top %} has-line-top{% endif %}">
+  <div class="page-width">
+    <div class="section-heading reveal">
+      <div class="section-heading__text">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="label">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.show_view_all and featured != blank -%}
+        <a href="{{ featured.url }}" class="link">
+          {{- 'general.actions.view_all' | t -}}
+          {% render 'icon', name: 'arrow' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul
+      class="grid list-unstyled"
+      role="list"
+      style="--cols-desktop: {{ cols }}; --cols-mobile: {{ section.settings.columns_mobile }};"
+    >
+      {%- if featured != blank and featured.products_count > 0 -%}
+        {%- for product in featured.products limit: limit -%}
+          <li class="reveal" style="--reveal-delay: {{ forloop.index0 | modulo: cols | times: 0.08 }}s;">
+            {% render 'product-card', product: product, sizes: sizes %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <li>{% render 'product-card', product: blank, placeholder_index: i %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "class": "section-featured-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SELECTED"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "מוצרים נבחרים"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns (mobile)",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show \"View all\" link",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "checkbox",
+      "id": "line_top",
+      "label": "Hairline on top",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products"
+    }
+  ]
+}
+{% endschema %}

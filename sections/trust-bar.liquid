@@ -1,0 +1,97 @@
+{%- style -%}
+  .trust-bar__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: var(--line-soft); }
+  @media (min-width: 990px) { .trust-bar__list { grid-template-columns: repeat(var(--trust-cols, 4), minmax(0, 1fr)); } }
+  .trust-bar__item { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 32px 16px; }
+  .trust-bar__item:nth-child(2n) { border-inline-start: var(--line-soft); }
+  .trust-bar__item:nth-child(n + 3) { border-block-start: var(--line-soft); }
+  @media (min-width: 990px) {
+    .trust-bar__item { padding: 40px 24px; }
+    .trust-bar__item:nth-child(n) { border-block-start: 0; border-inline-start: var(--line-soft); }
+    .trust-bar__item:first-child { border-inline-start: 0; }
+  }
+  .trust-bar__item .icon { width: 30px; height: 30px; stroke-width: 0.9; }
+  .trust-bar__title { font-size: 0.72rem; font-weight: var(--font-weight-strong); letter-spacing: var(--label-spacing); text-transform: uppercase; }
+  .trust-bar__text { font-size: 0.85rem; color: var(--color-muted); max-width: 240px; }
+  .color-inverse .trust-bar__text { color: inherit; opacity: 0.72; }
+{%- endstyle -%}
+
+<section class="trust-bar spacing-{{ section.settings.spacing }}{% if section.settings.inverse %} color-inverse{% endif %}">
+  <div class="page-width">
+    <ul class="trust-bar__list list-unstyled" role="list" style="--trust-cols: {{ section.blocks.size | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        <li class="trust-bar__item reveal" style="--reveal-delay: {{ forloop.index0 | times: 0.08 }}s;" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != 'none' -%}
+            {% render 'icon', name: block.settings.icon %}
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <p class="trust-bar__title">{{ block.settings.title | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="trust-bar__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "class": "section-trust-bar",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "checkbox", "id": "inverse", "label": "Black background", "default": false },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "tight"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "box", "label": "Box" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "pin", "label": "Location pin" },
+            { "value": "ruler", "label": "Ruler" },
+            { "value": "frame", "label": "Frame" },
+            { "value": "sun", "label": "Sun" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "chat", "label": "Chat" }
+          ],
+          "default": "truck"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "משלוח חינם לכל הארץ" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust bar",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "truck", "title": "משלוח חינם לכל הארץ" } },
+        { "type": "item", "settings": { "icon": "box", "title": "ללא צורך בהתקנה" } },
+        { "type": "item", "settings": { "icon": "shield", "title": "אחריות" } },
+        { "type": "item", "settings": { "icon": "pin", "title": "מיוצר בישראל" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

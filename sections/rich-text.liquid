@@ -1,0 +1,129 @@
+<section class="rich-text-section spacing-{{ section.settings.spacing }}{% if section.settings.inverse %} color-inverse{% endif %}{% if section.settings.line_top %} has-line-top{% endif %}">
+  <div class="page-width page-width--narrow">
+    <div class="rich-text{% if section.settings.alignment == 'start' %} rich-text--start{% endif %} reveal">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'eyebrow' -%}
+            <p class="label" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+          {%- when 'heading' -%}
+            {%- if section.index == 1 and h1_done == nil -%}
+              {%- assign h1_done = true -%}
+              <h1 class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h1>
+            {%- else -%}
+              <h2 class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+          {%- when 'text' -%}
+            <div class="rte rich-text__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'button' -%}
+            <div class="button-row" {{ block.shopify_attributes }}>
+              <a
+                {% if block.settings.link != blank %}
+                  href="{{ block.settings.link }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+                class="{% if block.settings.style == 'link' %}link{% else %}button{% if block.settings.style == 'secondary' %} button--secondary{% endif %}{% endif %}"
+              >
+                {{- block.settings.label | escape -}}
+              </a>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "class": "section-rich-text",
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "start", "label": "Start" }
+      ],
+      "default": "center"
+    },
+    { "type": "checkbox", "id": "inverse", "label": "Black background", "default": false },
+    { "type": "checkbox", "id": "line_top", "label": "Hairline on top", "default": false },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "eyebrow",
+      "name": "Eyebrow",
+      "limit": 1,
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "FR4ME" }]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "פחות, אבל מדויק" },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "h2", "label": "Medium" },
+            { "value": "h1", "label": "Large" },
+            { "value": "h0", "label": "Extra large" }
+          ],
+          "default": "h1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>קווים נקיים, חומר אחד, ייצור מקומי. אובייקטים שנבנו כדי להישאר.</p>"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "לקולקציה" },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            { "value": "primary", "label": "Solid" },
+            { "value": "secondary", "label": "Outline" },
+            { "value": "link", "label": "Text link" }
+          ],
+          "default": "secondary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text",
+      "blocks": [{ "type": "eyebrow" }, { "type": "heading" }, { "type": "text" }]
+    }
+  ]
+}
+{% endschema %}

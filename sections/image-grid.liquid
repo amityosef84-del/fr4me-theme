@@ -1,0 +1,110 @@
+{%- style -%}
+  .image-grid__grid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 750px) { .image-grid__grid { grid-template-columns: repeat(var(--grid-cols, 4), minmax(0, 1fr)); gap: 12px; } }
+  .image-grid__item a, .image-grid__item > div { display: block; }
+  .image-grid__item img { transition: opacity var(--duration) var(--ease), transform 1.2s var(--ease); }
+  @media (hover: hover) { .image-grid__item a:hover img { opacity: 0.85; transform: scale(1.03); } }
+{%- endstyle -%}
+
+<section class="image-grid spacing-{{ section.settings.spacing }}{% if section.settings.line_top %} has-line-top{% endif %}">
+  <div class="page-width">
+    <div class="section-heading reveal">
+      <div class="section-heading__text">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="label">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.handle != blank -%}
+        <a
+          {% if section.settings.profile_link != blank %}
+            href="{{ section.settings.profile_link }}" target="_blank" rel="noopener"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+          class="link"
+        >
+          {% render 'icon', name: 'instagram' %}
+          {{ section.settings.handle | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="image-grid__grid list-unstyled" role="list" style="--grid-cols: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        <li class="image-grid__item reveal" style="--reveal-delay: {{ forloop.index0 | modulo: 4 | times: 0.06 }}s;" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- else -%}<div>{%- endif -%}
+          <div class="media ratio-square">
+            {%- if block.settings.image != blank -%}
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 25vw, 50vw', widths: '300, 450, 600, 800, 1000', alt: block.settings.alt %}
+            {%- else -%}
+              {%- assign ph_n = forloop.index0 | modulo: 2 | plus: 1 -%}
+              {%- assign ph = 'lifestyle-' | append: ph_n -%}
+              {{ ph | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image grid (Instagram / UGC)",
+  "class": "section-image-grid",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "AT HOME WITH FR4ME" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "בבתים שלכם" },
+    { "type": "text", "id": "handle", "label": "Account handle", "default": "@fr4me.home" },
+    { "type": "url", "id": "profile_link", "label": "Profile link" },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    },
+    { "type": "checkbox", "id": "line_top", "label": "Hairline on top", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Alt text", "info": "Overrides the image's alt text." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Post or product link." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image grid (Instagram / UGC)",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

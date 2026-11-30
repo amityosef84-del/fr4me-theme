@@ -1,0 +1,83 @@
+{%- comment -%}
+  Product card with hover image swap and tag badges.
+  - product: product object (blank → placeholder card)
+  - sizes: image sizes attribute
+  - heading_tag: 'h2' | 'h3' (default h3)
+  - eager: true for above-the-fold cards
+  - placeholder_index: number for placeholder artwork
+{%- endcomment -%}
+{%- liquid
+  assign heading = heading_tag | default: 'h3'
+  assign img_sizes = sizes | default: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign ratio = settings.card_image_ratio
+  assign loading_mode = 'lazy'
+  if eager
+    assign loading_mode = 'eager'
+  endif
+-%}
+{%- if product != blank -%}
+  {%- liquid
+    assign primary = product.featured_media
+    assign secondary = nil
+    if settings.card_hover_swap and product.media.size > 1
+      assign secondary = product.media[1]
+    endif
+    assign tags_down = product.tags | join: '|' | downcase | split: '|'
+    assign new_tag = settings.badge_new_tag | strip | downcase
+    assign custom_tag = settings.badge_custom_tag | strip | downcase
+  -%}
+  <div class="product-card{% if secondary %} product-card--swap{% endif %}">
+    <a href="{{ product.url }}" class="product-card__link">
+      <div
+        class="product-card__media media ratio-{{ ratio }}"
+        {% if ratio == 'adapt' and primary %}
+          style="--ratio: {{ primary.aspect_ratio }};"
+        {% endif %}
+      >
+        {%- if primary -%}
+          {% render 'image', image: primary.preview_image, sizes: img_sizes, widths: '300, 450, 600, 800, 1000, 1300', loading: loading_mode, class: 'product-card__img', alt: primary.alt %}
+          {%- if secondary -%}
+            {% render 'image', image: secondary.preview_image, sizes: img_sizes, widths: '300, 450, 600, 800, 1000, 1300', class: 'product-card__img product-card__img--secondary', alt: '' %}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+
+        <div class="product-card__badges">
+          {%- unless product.available -%}
+            <span class="badge badge--solid">{{ 'products.product.sold_out' | t }}</span>
+          {%- endunless -%}
+          {%- if new_tag != blank and tags_down contains new_tag -%}
+            <span class="badge">{{ 'products.badges.new' | t }}</span>
+          {%- endif -%}
+          {%- if custom_tag != blank and tags_down contains custom_tag -%}
+            <span class="badge">{{ 'products.badges.custom_available' | t }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="product-card__info">
+        {%- if settings.card_show_line -%}
+          {%- capture line_title -%}{% render 'product-line', product: product, output: 'title' %}{%- endcapture -%}
+          {%- if line_title != blank -%}
+            <p class="label text-muted product-card__line">{{ line_title }}</p>
+          {%- endif -%}
+        {%- endif -%}
+        <{{ heading }} class="product-card__title">{{ product.title | escape }}</{{ heading }}>
+        {% render 'price', product: product, class: 'product-card__price' %}
+      </div>
+    </a>
+  </div>
+{%- else -%}
+  {%- assign ph = placeholder_index | default: 1 | modulo: 6 | plus: 1 -%}
+  {%- assign ph_name = 'product-' | append: ph -%}
+  <div class="product-card product-card--placeholder">
+    <div class="product-card__media media ratio-{% if ratio == 'adapt' %}portrait{% else %}{{ ratio }}{% endif %}">
+      {{ ph_name | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+    <div class="product-card__info">
+      <{{ heading }} class="product-card__title">{{ 'products.product.placeholder_title' | t }}</{{ heading }}>
+      <div class="price">{{ 1990000 | money }}</div>
+    </div>
+  </div>
+{%- endif -%}

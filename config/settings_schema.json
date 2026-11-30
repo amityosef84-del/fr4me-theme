@@ -132,7 +132,7 @@
         "type": "font_picker",
         "id": "type_font_picker",
         "label": "Font from Shopify library",
-        "default": "helvetica_n4",
+        "default": "assistant_n4",
         "visible_if": "{{ settings.font_source == 'picker' }}"
       },
       {

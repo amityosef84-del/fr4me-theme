@@ -1,0 +1,79 @@
+<section class="text-columns spacing-{{ section.settings.spacing }}{% if section.settings.inverse %} color-inverse{% endif %}{% if section.settings.line_top %} has-line-top{% endif %}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
+      <div class="section-heading reveal">
+        <div class="section-heading__text">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="label">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="text-columns__grid" style="--cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }};">
+      {%- for block in section.blocks -%}
+        <div class="text-column reveal" style="--reveal-delay: {{ forloop.index0 | times: 0.1 }}s;" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <div class="text-column__media media ratio-landscape">
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 25vw, 100vw' %}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.show_numbers -%}
+            <span class="text-column__number">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="h4">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <div class="rte text-muted">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Text columns",
+  "class": "section-text-columns",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "VALUES" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "הערכים שלנו" },
+    { "type": "checkbox", "id": "show_numbers", "label": "Show numbers", "default": true },
+    { "type": "checkbox", "id": "inverse", "label": "Black background", "default": false },
+    { "type": "checkbox", "id": "line_top", "label": "Hairline on top", "default": false },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "text", "id": "title", "label": "Title", "default": "חומר אחד" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>אלומיניום בלבד. קל, חזק, ממוחזר ועמיד לשנים.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text columns",
+      "blocks": [{ "type": "column" }, { "type": "column" }, { "type": "column" }]
+    }
+  ]
+}
+{% endschema %}

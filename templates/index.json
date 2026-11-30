@@ -1,0 +1,162 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "media_type": "image",
+        "overlay_opacity": 20,
+        "height": "full",
+        "content_position": "bottom-start",
+        "show_scroll_line": true,
+        "eyebrow": "ALUMINUM HOME OBJECTS",
+        "heading": "מסגרת לחיים בבית",
+        "subheading": "פינות ישיבה, שולחנות ומחיצות משרבייה מאלומיניום. לפנים ולחוץ.",
+        "button_label": "לקולקציה",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "בהתאמה אישית",
+        "button_link_2": "shopify://pages/custom"
+      }
+    },
+    "product_lines": {
+      "type": "product-lines",
+      "blocks": {
+        "line_se4t": {
+          "type": "line",
+          "settings": { "collection": "fr4me-se4t", "title": "FR4ME SE4T", "subtitle": "פינות ישיבה לפנים ולחוץ", "link": "" }
+        },
+        "line_t4ble": {
+          "type": "line",
+          "settings": { "collection": "fr4me-t4ble", "title": "FR4ME T4BLE", "subtitle": "שולחנות", "link": "" }
+        },
+        "line_w4ll": {
+          "type": "line",
+          "settings": { "collection": "fr4me-w4ll", "title": "FR4ME W4LL", "subtitle": "מחיצות משרבייה", "link": "" }
+        }
+      },
+      "block_order": ["line_se4t", "line_t4ble", "line_w4ll"],
+      "settings": {
+        "eyebrow": "COLLECTIONS",
+        "heading": "שלוש שורות, שפה אחת",
+        "columns": 3,
+        "image_ratio": "tall",
+        "spacing": "default",
+        "line_top": false
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "SELECTED",
+        "heading": "מוצרים נבחרים",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "spacing": "default",
+        "line_top": true
+      }
+    },
+    "nova_story": {
+      "type": "image-with-text",
+      "settings": {
+        "image_position": "start",
+        "image_ratio": "portrait",
+        "full_bleed": true,
+        "inverse": false,
+        "eyebrow": "MADE IN ISRAEL BY NOVA",
+        "heading": "מבית נובה עיצוב באלומיניום",
+        "text": "<p>כל מוצר FR4ME מיוצר במפעל של נובה, יצרנית אלומיניום ישראלית עם עשרות שנות ניסיון. חיתוך מדויק, ריתוך ידני וצביעה בתנור, באותה הקפדה שמלווה את נובה בפרויקטים אדריכליים.</p>",
+        "caption": "",
+        "button_label": "הסיפור שלנו",
+        "button_link": "shopify://pages/about",
+        "spacing": "default"
+      }
+    },
+    "indoor_outdoor": {
+      "type": "split-lifestyle",
+      "blocks": {
+        "indoor": {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "INDOOR",
+            "heading": "בפנים",
+            "text": "מחיצות משרבייה ושולחנות לסלון ולפינת האוכל.",
+            "link_label": "לצפייה",
+            "link": "shopify://collections/fr4me-w4ll"
+          }
+        },
+        "outdoor": {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "OUTDOOR",
+            "heading": "בחוץ",
+            "text": "פינות ישיבה עמידות לשמש, לגשם ולשנים.",
+            "link_label": "לצפייה",
+            "link": "shopify://collections/fr4me-se4t"
+          }
+        }
+      },
+      "block_order": ["indoor", "outdoor"],
+      "settings": {
+        "height": "large",
+        "overlay_opacity": 25,
+        "full_bleed": true,
+        "spacing": "none"
+      }
+    },
+    "custom_cta": {
+      "type": "cta-band",
+      "settings": {
+        "style": "frame",
+        "eyebrow": "MADE TO MEASURE",
+        "heading": "רוצים במידה אחרת?",
+        "text": "<p>כל מוצר FR4ME יכול להיות מיוצר במידות, בצבע ובתצורה שמתאימים לחלל שלכם. ספרו לנו מה אתם צריכים ונחזור אליכם עם הצעה.</p>",
+        "button_label": "לעיצוב בהתאמה אישית",
+        "button_link": "shopify://pages/custom",
+        "show_whatsapp": true,
+        "spacing": "default"
+      }
+    },
+    "ugc_grid": {
+      "type": "image-grid",
+      "blocks": {
+        "image_1": { "type": "image", "settings": { "alt": "", "link": "" } },
+        "image_2": { "type": "image", "settings": { "alt": "", "link": "" } },
+        "image_3": { "type": "image", "settings": { "alt": "", "link": "" } },
+        "image_4": { "type": "image", "settings": { "alt": "", "link": "" } }
+      },
+      "block_order": ["image_1", "image_2", "image_3", "image_4"],
+      "settings": {
+        "eyebrow": "AT HOME WITH FR4ME",
+        "heading": "בבתים שלכם",
+        "handle": "@fr4me.home",
+        "profile_link": "",
+        "columns": 4,
+        "spacing": "default",
+        "line_top": false
+      }
+    },
+    "trust_bar": {
+      "type": "trust-bar",
+      "blocks": {
+        "shipping": { "type": "item", "settings": { "icon": "truck", "title": "משלוח חינם לכל הארץ", "text": "עד הבית, בכל רחבי ישראל" } },
+        "no_install": { "type": "item", "settings": { "icon": "box", "title": "ללא צורך בהתקנה", "text": "מגיע מוכן לשימוש" } },
+        "warranty": { "type": "item", "settings": { "icon": "shield", "title": "אחריות", "text": "על השלד והצביעה" } },
+        "made_in_israel": { "type": "item", "settings": { "icon": "pin", "title": "מיוצר בישראל", "text": "במפעל נובה" } }
+      },
+      "block_order": ["shipping", "no_install", "warranty", "made_in_israel"],
+      "settings": { "inverse": false, "spacing": "tight" }
+    }
+  },
+  "order": [
+    "hero",
+    "product_lines",
+    "featured_products",
+    "nova_story",
+    "indoor_outdoor",
+    "custom_cta",
+    "ugc_grid",
+    "trust_bar"
+  ]
+}

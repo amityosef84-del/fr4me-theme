@@ -1,0 +1,26 @@
+{%- comment -%}
+  Finds the product line collection (handle starts with settings.line_handle_prefix).
+  Usage: {% render 'product-line', product: product, output: 'title' %}
+  - output: 'title' | 'handle' | 'url'
+  Outputs nothing when the product is not in a line collection.
+{%- endcomment -%}
+{%- liquid
+  assign prefix = settings.line_handle_prefix | strip | downcase
+  if prefix != blank
+    assign prefix_size = prefix | size
+    for c in product.collections
+      assign start = c.handle | slice: 0, prefix_size
+      if start == prefix
+        case output
+          when 'handle'
+            echo c.handle
+          when 'url'
+            echo c.url
+          else
+            echo c.title | escape
+        endcase
+        break
+      endif
+    endfor
+  endif
+-%}

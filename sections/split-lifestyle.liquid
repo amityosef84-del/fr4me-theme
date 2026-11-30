@@ -1,0 +1,120 @@
+{{ 'section-split.css' | asset_url | stylesheet_tag }}
+
+{%- assign overlay = section.settings.overlay_opacity | divided_by: 100.0 -%}
+<section
+  class="split spacing-{{ section.settings.spacing }}"
+  style="--split-overlay: {{ overlay }}; --split-cols: {{ section.blocks.size | at_least: 1 }};"
+>
+  <div class="split__grid{% unless section.settings.full_bleed %} page-width{% endunless %}">
+    {%- for block in section.blocks -%}
+      <div class="split__panel split__panel--{{ section.settings.height }} reveal" style="--reveal-delay: {{ forloop.index0 | times: 0.12 }}s;" {{ block.shopify_attributes }}>
+        <a
+          {% if block.settings.link != blank %}
+            href="{{ block.settings.link }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+          class="split__link"
+        >
+          <div class="split__media">
+            {%- if block.settings.image != blank -%}
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 50vw, 100vw' %}
+            {%- else -%}
+              {%- assign ph_n = forloop.index0 | modulo: 2 | plus: 1 -%}
+              {%- assign ph = 'lifestyle-' | append: ph_n -%}
+              {{ ph | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="split__content">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="label">{{ block.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              <h2 class="h1 split__heading">{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="split__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <span class="link split__cta">
+                {{- block.settings.link_label | escape -}}
+                {% render 'icon', name: 'arrow' %}
+              </span>
+            {%- endif -%}
+          </div>
+        </a>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Indoor / Outdoor split",
+  "class": "section-split",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "full", "label": "Full screen" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Image darkening",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 25
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "none"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Panel",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "INDOOR" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "בפנים" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "לצפייה" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Indoor / Outdoor split",
+      "blocks": [
+        { "type": "panel", "settings": { "eyebrow": "INDOOR", "heading": "בפנים", "text": "מחיצות משרבייה ושולחנות לסלון ולפינת האוכל." } },
+        { "type": "panel", "settings": { "eyebrow": "OUTDOOR", "heading": "בחוץ", "text": "פינות ישיבה עמידות לשמש, לגשם ולשנים." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
