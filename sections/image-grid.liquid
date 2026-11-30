@@ -1,3 +1,4 @@
+{{ 'section-editorial.css' | asset_url | stylesheet_tag }}
 {%- style -%}
   .image-grid__grid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 750px) { .image-grid__grid { grid-template-columns: repeat(var(--grid-cols, 4), minmax(0, 1fr)); gap: 12px; } }
@@ -6,7 +7,7 @@
   @media (hover: hover) { .image-grid__item a:hover img { opacity: 0.85; transform: scale(1.03); } }
 {%- endstyle -%}
 
-<section class="image-grid spacing-{{ section.settings.spacing }}{% if section.settings.line_top %} has-line-top{% endif %}">
+<section class="image-grid image-grid--{{ section.settings.layout }} spacing-{{ section.settings.spacing }}{% if section.settings.line_top %} has-line-top{% endif %}">
   <div class="page-width">
     <div class="section-heading reveal">
       <div class="section-heading__text">
@@ -62,6 +63,16 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "בבתים שלכם" },
     { "type": "text", "id": "handle", "label": "Account handle", "default": "@fr4me.home" },
     { "type": "url", "id": "profile_link", "label": "Profile link" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "collage", "label": "Collage around the heading (desktop)" }
+      ],
+      "default": "grid"
+    },
     {
       "type": "range",
       "id": "columns",

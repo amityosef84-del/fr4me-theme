@@ -1,4 +1,5 @@
 {%- if section.blocks.size > 0 -%}
+  {{ 'section-editorial.css' | asset_url | stylesheet_tag }}
   {%- style -%}
     .announcement-bar { font-size: 0.68rem; font-weight: var(--font-weight-strong); letter-spacing: var(--label-spacing); text-transform: uppercase; }
     .announcement-bar__inner { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; }
@@ -8,6 +9,11 @@
     .announcement-bar__slide a { text-decoration: none; border-block-end: 1px solid currentColor; }
     .announcement-bar .icon-button { width: 36px; height: 36px; flex: none; }
     .announcement-bar .icon { width: 14px; height: 14px; }
+    .announcement-bar__marquee { padding-block: 12px; }
+    .announcement-bar__marquee .marquee__item { padding-inline: 28px; }
+    .announcement-bar__marquee a.marquee__item { text-decoration: none; }
+    .announcement-bar__marquee .marquee__sep--frame { width: 6px; height: 6px; border: 1px solid currentColor; flex: none; }
+    .announcement-bar:hover .marquee__track { animation-play-state: paused; }
   {%- endstyle -%}
   <announcement-bar
     class="announcement-bar{% if section.settings.inverse %} color-inverse{% endif %}"
@@ -16,43 +22,75 @@
     role="region"
     aria-label="{{ 'general.announcement.label' | t }}"
   >
-    <div class="announcement-bar__inner page-width">
-      {%- if section.blocks.size > 1 -%}
-        <button type="button" class="icon-button" data-prev>
-          {% render 'icon', name: 'arrow-back' %}
-          <span class="visually-hidden">{{ 'general.announcement.previous' | t }}</span>
-        </button>
-      {%- endif -%}
-      <div class="announcement-bar__slides">
+    {%- if section.settings.mode == 'marquee' -%}
+      <ul class="visually-hidden">
         {%- for block in section.blocks -%}
-          <p
-            class="announcement-bar__slide{% if forloop.first %} is-active{% endif %}"
-            data-slide
-            aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
-            {{ block.shopify_attributes }}
-          >
+          <li>
             {%- if block.settings.link != blank -%}
-              <a
-                href="{{ block.settings.link }}"
-                {% unless forloop.first %}
-                  tabindex="-1"
-                {% endunless %}
-              >
-                {{- block.settings.text | escape -}}
-              </a>
+              <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
             {%- else -%}
               {{- block.settings.text | escape -}}
             {%- endif -%}
-          </p>
+          </li>
         {%- endfor -%}
+      </ul>
+      <div class="marquee__viewport announcement-bar__marquee" aria-hidden="true" style="--marquee-speed: {{ section.settings.marquee_speed }}s;">
+        <div class="marquee__track">
+          {%- for i in (1..2) -%}
+            <div class="marquee__group">
+              {%- for r in (1..4) -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" class="marquee__item" tabindex="-1">{{ block.settings.text | escape }}</a>
+                  {%- else -%}
+                    <span class="marquee__item">{{ block.settings.text | escape }}</span>
+                  {%- endif -%}
+                  <span class="marquee__sep marquee__sep--frame"></span>
+                {%- endfor -%}
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
       </div>
-      {%- if section.blocks.size > 1 -%}
-        <button type="button" class="icon-button" data-next>
-          {% render 'icon', name: 'arrow' %}
-          <span class="visually-hidden">{{ 'general.announcement.next' | t }}</span>
-        </button>
-      {%- endif -%}
-    </div>
+    {%- else -%}
+    <div class="announcement-bar__inner page-width">
+        {%- if section.blocks.size > 1 -%}
+          <button type="button" class="icon-button" data-prev>
+            {% render 'icon', name: 'arrow-back' %}
+            <span class="visually-hidden">{{ 'general.announcement.previous' | t }}</span>
+          </button>
+        {%- endif -%}
+        <div class="announcement-bar__slides">
+          {%- for block in section.blocks -%}
+            <p
+              class="announcement-bar__slide{% if forloop.first %} is-active{% endif %}"
+              data-slide
+              aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.link != blank -%}
+                <a
+                  href="{{ block.settings.link }}"
+                  {% unless forloop.first %}
+                    tabindex="-1"
+                  {% endunless %}
+                >
+                  {{- block.settings.text | escape -}}
+                </a>
+              {%- else -%}
+                {{- block.settings.text | escape -}}
+              {%- endif -%}
+            </p>
+          {%- endfor -%}
+        </div>
+        {%- if section.blocks.size > 1 -%}
+          <button type="button" class="icon-button" data-next>
+            {% render 'icon', name: 'arrow' %}
+            <span class="visually-hidden">{{ 'general.announcement.next' | t }}</span>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </announcement-bar>
 {%- endif -%}
 
@@ -64,6 +102,27 @@
   "enabled_on": { "groups": ["header"] },
   "settings": [
     {
+      "type": "select",
+      "id": "mode",
+      "label": "Display",
+      "options": [
+        { "value": "rotate", "label": "One message at a time" },
+        { "value": "marquee", "label": "Continuous scrolling line" }
+      ],
+      "default": "rotate"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "Scrolling line: seconds per loop",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "s",
+      "default": 45,
+      "visible_if": "{{ section.settings.mode == 'marquee' }}"
+    },
+    {
       "type": "checkbox",
       "id": "inverse",
       "label": "Black background",
@@ -73,6 +132,7 @@
       "type": "checkbox",
       "id": "autoplay",
       "label": "Rotate messages automatically",
+      "visible_if": "{{ section.settings.mode == 'rotate' }}",
       "default": true
     },
     {

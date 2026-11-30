@@ -1,4 +1,8 @@
 {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.layout == 'carousel' -%}
+  {{ 'section-editorial.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'sections.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
 {%- liquid
   assign featured = section.settings.collection
@@ -26,6 +30,38 @@
       {%- endif -%}
     </div>
 
+    {%- if section.settings.layout == 'carousel' -%}
+      <scroll-carousel class="carousel">
+    <ul
+      class="carousel-track list-unstyled"
+      data-carousel-track
+      role="list"
+      style="--cols-desktop: {{ cols }};"
+    >
+      {%- if featured != blank and featured.products_count > 0 -%}
+        {%- for product in featured.products limit: limit -%}
+          <li class="reveal" style="--reveal-delay: {{ forloop.index0 | modulo: cols | times: 0.08 }}s;">
+            {% render 'product-card', product: product, sizes: sizes %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <li>{% render 'product-card', product: blank, placeholder_index: i %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+        <div class="carousel__arrows">
+          <button type="button" class="square-arrow square-arrow--button" data-carousel-prev>
+            {% render 'icon', name: 'arrow-back' %}
+            <span class="visually-hidden">{{ 'sections.carousel.previous' | t }}</span>
+          </button>
+          <button type="button" class="square-arrow square-arrow--button" data-carousel-next>
+            {% render 'icon', name: 'arrow' %}
+            <span class="visually-hidden">{{ 'sections.carousel.next' | t }}</span>
+          </button>
+        </div>
+      </scroll-carousel>
+    {%- else -%}
     <ul
       class="grid list-unstyled"
       role="list"
@@ -43,6 +79,7 @@
         {%- endfor -%}
       {%- endif -%}
     </ul>
+    {%- endif -%}
   </div>
 </section>
 
@@ -67,6 +104,16 @@
       "type": "collection",
       "id": "collection",
       "label": "Collection"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "carousel", "label": "Carousel with arrows" }
+      ],
+      "default": "grid"
     },
     {
       "type": "range",

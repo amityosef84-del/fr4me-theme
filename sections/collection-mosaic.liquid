@@ -1,0 +1,111 @@
+{{ 'section-editorial.css' | asset_url | stylesheet_tag }}
+
+<section class="mosaic spacing-{{ section.settings.spacing }}{% if section.settings.surface %} mosaic--surface{% endif %}">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="section-heading section-heading--center reveal">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="label">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h1 mosaic__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="mosaic__grid list-unstyled" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign tile_image = block.settings.image | default: c.featured_image
+          assign tile_title = block.settings.title | default: c.title
+          assign tile_url = c.url | default: block.settings.link
+          assign size = 'small'
+          assign pos = forloop.index0 | modulo: 4
+          if pos == 1 or pos == 2
+            assign size = 'large'
+          endif
+        -%}
+        <li class="mosaic__tile mosaic__tile--{{ size }} reveal" {{ block.shopify_attributes }}>
+          <a
+            {% if tile_url != blank %}
+              href="{{ tile_url }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+            class="mosaic__link"
+          >
+            <div class="media mosaic__media {% if size == 'large' %}ratio-tall{% else %}ratio-portrait{% endif %}">
+              {%- if tile_image != blank -%}
+                {% render 'image', image: tile_image, sizes: '(min-width: 750px) 45vw, 100vw', alt: tile_title %}
+              {%- else -%}
+                {%- assign ph = 'collection-' | append: forloop.index -%}
+                {{ ph | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="mosaic__caption">
+              <div>
+                <h3 class="mosaic__title">{{ tile_title | escape }}</h3>
+                {%- if section.settings.show_count and c != blank -%}
+                  <p class="text-muted text-small">{{ 'collections.general.product_count' | t: count: c.all_products_count }}</p>
+                {%- elsif block.settings.subtitle != blank -%}
+                  <p class="text-muted text-small">{{ block.settings.subtitle | escape }}</p>
+                {%- endif -%}
+              </div>
+              <span class="square-arrow" aria-hidden="true">{% render 'icon', name: 'arrow' %}</span>
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection mosaic",
+  "class": "section-collection-mosaic",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "DESIGN FOR LIVING" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "חלל אחד,\nשלוש שפות" },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    { "type": "checkbox", "id": "surface", "label": "Light grey background", "default": false },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image." },
+        { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the collection title." },
+        { "type": "text", "id": "subtitle", "label": "Subtitle (when count is off)" },
+        { "type": "url", "id": "link", "label": "Link (if no collection)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection mosaic",
+      "blocks": [
+        { "type": "tile", "settings": { "title": "FR4ME SE4T" } },
+        { "type": "tile", "settings": { "title": "FR4ME T4BLE" } },
+        { "type": "tile", "settings": { "title": "FR4ME W4LL" } },
+        { "type": "tile", "settings": { "title": "בהתאמה אישית" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

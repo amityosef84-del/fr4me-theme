@@ -1,0 +1,111 @@
+{{ 'section-editorial.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections.js' | asset_url }}" defer="defer"></script>
+
+<section class="hover-list-section spacing-{{ section.settings.spacing }}">
+  <hover-list class="hover-list page-width{% if section.settings.image_position == 'end' %} hover-list--image-end{% endif %}">
+    <div class="hover-list__media">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign item_image = block.settings.image | default: c.featured_image
+          assign item_title = block.settings.title | default: c.title
+        -%}
+        <div class="hover-list__image media ratio-portrait{% if forloop.first %} is-active{% endif %}" data-hover-image="{{ block.id }}">
+          {%- if item_image != blank -%}
+            {% render 'image', image: item_image, sizes: '(min-width: 990px) 45vw, 100vw', alt: item_title %}
+          {%- else -%}
+            {%- assign ph = 'collection-' | append: forloop.index -%}
+            {{ ph | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+          <p class="hover-list__image-label label">{{ item_title | escape }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="hover-list__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="label">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <ul class="hover-list__items list-unstyled" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign c = block.settings.collection
+            assign item_title = block.settings.title | default: c.title
+            assign item_url = c.url | default: block.settings.link
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <a
+              {% if item_url != blank %}
+                href="{{ item_url }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+              class="hover-list__item{% if forloop.first %} is-active{% endif %}"
+              data-hover-item="{{ block.id }}"
+            >
+              <span class="hover-list__title">{{ item_title | escape }}</span>
+              {%- if section.settings.show_count and c != blank -%}
+                <sup class="hover-list__count">{{ c.all_products_count | prepend: '0' | slice: -2, 2 }}</sup>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </hover-list>
+</section>
+
+{% schema %}
+{
+  "name": "Collection hover list",
+  "class": "section-collection-hover-list",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "GET THE LOOK" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "start", "label": "Start" },
+        { "value": "end", "label": "End" }
+      ],
+      "default": "start"
+    },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the collection title." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image." },
+        { "type": "url", "id": "link", "label": "Link (if no collection)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection hover list",
+      "blocks": [
+        { "type": "item", "settings": { "title": "SE4T" } },
+        { "type": "item", "settings": { "title": "T4BLE" } },
+        { "type": "item", "settings": { "title": "W4LL" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

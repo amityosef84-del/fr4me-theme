@@ -359,5 +359,27 @@
       "password": "סיסמה",
       "enter": "כניסה"
     }
+  },
+  "sections": {
+    "slideshow": {
+      "carousel": "קרוסלה",
+      "slide": "שקופית",
+      "go_to": "מעבר לשקופית {{ index }}",
+      "previous": "השקופית הקודמת",
+      "next": "השקופית הבאה"
+    },
+    "carousel": {
+      "previous": "הקודם",
+      "next": "הבא"
+    },
+    "shop_the_look": {
+      "show_product": "הצגת {{ product }}"
+    },
+    "before_after": {
+      "slider": "הזזת הקו להשוואה בין לפני ואחרי"
+    },
+    "video_stories": {
+      "sound": "הפעלת קול / השתקה"
+    }
   }
 }

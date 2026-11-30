@@ -351,5 +351,27 @@
       "password": "Password",
       "enter": "Enter"
     }
+  },
+  "sections": {
+    "slideshow": {
+      "carousel": "Carousel",
+      "slide": "Slide",
+      "go_to": "Go to slide {{ index }}",
+      "previous": "Previous slide",
+      "next": "Next slide"
+    },
+    "carousel": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "shop_the_look": {
+      "show_product": "Show {{ product }}"
+    },
+    "before_after": {
+      "slider": "Drag to compare before and after"
+    },
+    "video_stories": {
+      "sound": "Sound on / off"
+    }
   }
 }

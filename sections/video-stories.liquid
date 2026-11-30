@@ -1,0 +1,128 @@
+{{ 'section-editorial.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections.js' | asset_url }}" defer="defer"></script>
+
+<section class="stories spacing-{{ section.settings.spacing }}{% if section.settings.inverse %} color-inverse{% endif %}">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="section-heading section-heading--center reveal">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="label">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <video-stories class="stories__wrap">
+    <scroll-carousel>
+      <ul class="stories__track list-unstyled" role="list" data-carousel-track>
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          <li class="stories__item" data-story {{ block.shopify_attributes }}>
+            <div class="stories__media media ratio-tall">
+              {%- if block.settings.video != blank -%}
+                {{
+                  block.settings.video
+                  | video_tag:
+                    autoplay: false,
+                    loop: true,
+                    muted: true,
+                    playsinline: true,
+                    controls: false,
+                    preload: 'none',
+                    image_size: '720x'
+                }}
+                <button type="button" class="stories__sound icon-button" data-sound aria-pressed="false">
+                  {% render 'icon', name: 'sound' %}
+                  <span class="visually-hidden">{{ 'sections.video_stories.sound' | t }}</span>
+                </button>
+              {%- elsif block.settings.image != blank -%}
+                {% render 'image', image: block.settings.image, sizes: '(min-width: 990px) 22vw, 70vw' %}
+              {%- else -%}
+                {%- assign ph_n = forloop.index0 | modulo: 2 | plus: 1 -%}
+                {%- assign ph = 'lifestyle-' | append: ph_n -%}
+                {{ ph | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            {%- if p != blank -%}
+              <a href="{{ p.url }}" class="stories__product">
+                <span class="stories__thumb media ratio-square">
+                  {%- if p.featured_media -%}
+                    {% render 'image', image: p.featured_media.preview_image, sizes: '56px', widths: '56, 112, 168', alt: '' %}
+                  {%- endif -%}
+                </span>
+                <span class="stories__product-text">
+                  {%- capture line_title -%}{% render 'product-line', product: p, output: 'title' %}{%- endcapture -%}
+                  {%- if line_title != blank -%}
+                    <span class="label text-muted">{{ line_title }}</span>
+                  {%- endif -%}
+                  <span class="stories__product-title">{{ p.title | escape }}</span>
+                  <span class="text-muted text-small">{{ p.price | money }}</span>
+                </span>
+                {% render 'icon', name: 'arrow' %}
+              </a>
+            {%- elsif block.settings.caption != blank -%}
+              <p class="stories__caption">{{ block.settings.caption | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if section.blocks.size > 2 -%}
+        <div class="stories__arrows page-width">
+          <button type="button" class="square-arrow square-arrow--button" data-carousel-prev>
+            {% render 'icon', name: 'arrow-back' %}
+            <span class="visually-hidden">{{ 'sections.carousel.previous' | t }}</span>
+          </button>
+          <button type="button" class="square-arrow square-arrow--button" data-carousel-next>
+            {% render 'icon', name: 'arrow' %}
+            <span class="visually-hidden">{{ 'sections.carousel.next' | t }}</span>
+          </button>
+        </div>
+      {%- endif -%}
+    </scroll-carousel>
+  </video-stories>
+</section>
+
+{% schema %}
+{
+  "name": "Video stories",
+  "class": "section-video-stories",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "STORIES" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "FR4ME בבית" },
+    { "type": "checkbox", "id": "inverse", "label": "Black background", "default": false },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Vertical 9:16 or 3:4. Plays muted when in view." },
+        { "type": "image_picker", "id": "image", "label": "Image (if no video)" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "caption", "label": "Caption (if no product)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video stories",
+      "blocks": [{ "type": "story" }, { "type": "story" }, { "type": "story" }, { "type": "story" }, { "type": "story" }]
+    }
+  ]
+}
+{% endschema %}

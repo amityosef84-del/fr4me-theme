@@ -1,60 +1,276 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
-      "settings": {
-        "media_type": "image",
-        "overlay_opacity": 20,
-        "height": "full",
-        "content_position": "bottom-start",
-        "show_scroll_line": true,
-        "eyebrow": "ALUMINUM HOME OBJECTS",
-        "heading": "מסגרת לחיים בבית",
-        "subheading": "פינות ישיבה, שולחנות ומחיצות משרבייה מאלומיניום. לפנים ולחוץ.",
-        "button_label": "לקולקציה",
-        "button_link": "shopify://collections/all",
-        "button_label_2": "בהתאמה אישית",
-        "button_link_2": "shopify://pages/custom"
-      }
-    },
-    "product_lines": {
-      "type": "product-lines",
+    "slideshow": {
+      "type": "slideshow",
       "blocks": {
-        "line_se4t": {
-          "type": "line",
-          "settings": { "collection": "fr4me-se4t", "title": "FR4ME SE4T", "subtitle": "פינות ישיבה לפנים ולחוץ", "link": "" }
+        "slide_se4t": {
+          "type": "slide",
+          "settings": {
+            "content_position": "bottom-start",
+            "eyebrow": "FR4ME SE4T",
+            "heading": "מסגרת לחיים בבית",
+            "subheading": "פינות ישיבה מאלומיניום, לפנים ולחוץ.",
+            "button_label": "ל-SE4T",
+            "button_link": "shopify://collections/fr4me-se4t",
+            "button_style": "primary"
+          }
         },
-        "line_t4ble": {
-          "type": "line",
-          "settings": { "collection": "fr4me-t4ble", "title": "FR4ME T4BLE", "subtitle": "שולחנות", "link": "" }
+        "slide_t4ble": {
+          "type": "slide",
+          "settings": {
+            "content_position": "bottom-start",
+            "eyebrow": "FR4ME T4BLE",
+            "heading": "שולחן אחד, קו אחד",
+            "subheading": "שולחנות אוכל, קפה וצד בשפה אדריכלית.",
+            "button_label": "ל-T4BLE",
+            "button_link": "shopify://collections/fr4me-t4ble",
+            "button_style": "primary"
+          }
         },
-        "line_w4ll": {
-          "type": "line",
-          "settings": { "collection": "fr4me-w4ll", "title": "FR4ME W4LL", "subtitle": "מחיצות משרבייה", "link": "" }
+        "slide_w4ll": {
+          "type": "slide",
+          "settings": {
+            "content_position": "bottom-start",
+            "eyebrow": "FR4ME W4LL",
+            "heading": "קיר שלא צריך לבנות",
+            "subheading": "מחיצות משרבייה עומדות, ללא קידוח וללא התקנה.",
+            "button_label": "ל-W4LL",
+            "button_link": "shopify://collections/fr4me-w4ll",
+            "button_style": "primary"
+          }
         }
       },
-      "block_order": ["line_se4t", "line_t4ble", "line_w4ll"],
+      "block_order": [
+        "slide_se4t",
+        "slide_t4ble",
+        "slide_w4ll"
+      ],
       "settings": {
-        "eyebrow": "COLLECTIONS",
-        "heading": "שלוש שורות, שפה אחת",
-        "columns": 3,
-        "image_ratio": "tall",
-        "spacing": "default",
-        "line_top": false
+        "label": "FR4ME",
+        "height": "full",
+        "overlay_opacity": 20,
+        "autoplay": true,
+        "speed": 6
       }
     },
-    "featured_products": {
-      "type": "featured-products",
+    "marquee_lines": {
+      "type": "marquee",
+      "blocks": {
+        "m1": {
+          "type": "text",
+          "settings": {
+            "text": "SE4T"
+          }
+        },
+        "m2": {
+          "type": "text",
+          "settings": {
+            "text": "T4BLE"
+          }
+        },
+        "m3": {
+          "type": "text",
+          "settings": {
+            "text": "W4LL"
+          }
+        },
+        "m4": {
+          "type": "text",
+          "settings": {
+            "text": "ALUMINUM HOME OBJECTS"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
       "settings": {
-        "eyebrow": "SELECTED",
-        "heading": "מוצרים נבחרים",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "columns_mobile": "2",
+        "size": "medium",
+        "style": "solid",
+        "separator": "frame",
+        "speed": 45,
+        "repeat": 3,
+        "reverse": false,
+        "inverse": false,
+        "border": true,
+        "overlay_opacity": 30,
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "spacing": "none"
+      }
+    },
+    "mosaic": {
+      "type": "collection-mosaic",
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "collection": "fr4me-se4t",
+            "title": "FR4ME SE4T",
+            "subtitle": "פינות ישיבה",
+            "link": ""
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "collection": "fr4me-t4ble",
+            "title": "FR4ME T4BLE",
+            "subtitle": "שולחנות",
+            "link": ""
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "collection": "fr4me-w4ll",
+            "title": "FR4ME W4LL",
+            "subtitle": "מחיצות משרבייה",
+            "link": ""
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "title": "בהתאמה אישית",
+            "subtitle": "כל מידה, כל צבע",
+            "link": "shopify://pages/custom"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "eyebrow": "DESIGN FOR LIVING",
+        "heading": "חלל אחד,\nשלוש שפות",
+        "show_count": true,
+        "surface": false,
+        "spacing": "default"
+      }
+    },
+    "product_tabs": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_se4t": {
+          "type": "tab",
+          "settings": {
+            "collection": "fr4me-se4t",
+            "title": "SE4T"
+          }
+        },
+        "tab_t4ble": {
+          "type": "tab",
+          "settings": {
+            "collection": "fr4me-t4ble",
+            "title": "T4BLE"
+          }
+        },
+        "tab_w4ll": {
+          "type": "tab",
+          "settings": {
+            "collection": "fr4me-w4ll",
+            "title": "W4LL"
+          }
+        }
+      },
+      "block_order": [
+        "tab_se4t",
+        "tab_t4ble",
+        "tab_w4ll"
+      ],
+      "settings": {
+        "eyebrow": "OUR PICKS",
+        "heading": "הבחירות שלנו",
+        "layout": "editorial",
+        "products_per_tab": 6,
         "show_view_all": true,
-        "spacing": "default",
-        "line_top": true
+        "line_top": true,
+        "spacing": "default"
+      }
+    },
+    "shop_the_look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "h1": {
+          "type": "hotspot",
+          "settings": {
+            "label": "",
+            "x": 30,
+            "y": 62
+          }
+        },
+        "h2": {
+          "type": "hotspot",
+          "settings": {
+            "label": "",
+            "x": 64,
+            "y": 55
+          }
+        },
+        "h3": {
+          "type": "hotspot",
+          "settings": {
+            "label": "",
+            "x": 82,
+            "y": 38
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "settings": {
+        "eyebrow": "SHOP THE LOOK",
+        "heading": "החלל כולו, מוצר אחר מוצר",
+        "image_ratio": "square",
+        "image_position": "end",
+        "spacing": "default"
+      }
+    },
+    "marquee_statement": {
+      "type": "marquee",
+      "blocks": {
+        "s1": {
+          "type": "text",
+          "settings": {
+            "text": "DESIGN FOR LIVING"
+          }
+        },
+        "s2": {
+          "type": "text",
+          "settings": {
+            "text": "MADE IN ISRAEL"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2"
+      ],
+      "settings": {
+        "size": "xl",
+        "style": "outline",
+        "separator": "frame",
+        "speed": 60,
+        "repeat": 3,
+        "reverse": false,
+        "inverse": false,
+        "border": false,
+        "overlay_opacity": 30,
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "spacing": "tight"
       }
     },
     "nova_story": {
@@ -70,6 +286,21 @@
         "caption": "",
         "button_label": "הסיפור שלנו",
         "button_link": "shopify://pages/about",
+        "spacing": "default"
+      }
+    },
+    "before_after": {
+      "type": "before-after",
+      "settings": {
+        "label_before": "לפני",
+        "label_after": "עם FR4ME W4LL",
+        "start": 50,
+        "image_ratio": "wide",
+        "heading": "אותו חדר, מסגרת אחרת",
+        "text": "<p>מחיצת משרבייה עומדת מחלקת את החלל בלי קירות, בלי קידוח ובלי שיפוץ.</p>",
+        "link_label": "ל-W4LL",
+        "link": "shopify://collections/fr4me-w4ll",
+        "inverse": false,
         "spacing": "default"
       }
     },
@@ -97,12 +328,111 @@
           }
         }
       },
-      "block_order": ["indoor", "outdoor"],
+      "block_order": [
+        "indoor",
+        "outdoor"
+      ],
       "settings": {
         "height": "large",
         "overlay_opacity": 25,
         "full_bleed": true,
         "spacing": "none"
+      }
+    },
+    "hover_list": {
+      "type": "collection-hover-list",
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "collection": "fr4me-se4t",
+            "title": "SE4T",
+            "link": ""
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "collection": "fr4me-t4ble",
+            "title": "T4BLE",
+            "link": ""
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "collection": "fr4me-w4ll",
+            "title": "W4LL",
+            "link": ""
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "title": "CUSTOM",
+            "link": "shopify://pages/custom"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "eyebrow": "GET THE LOOK",
+        "image_position": "start",
+        "show_count": true,
+        "spacing": "default"
+      }
+    },
+    "video_stories": {
+      "type": "video-stories",
+      "blocks": {
+        "v1": {
+          "type": "story",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "v2": {
+          "type": "story",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "v3": {
+          "type": "story",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "v4": {
+          "type": "story",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "v5": {
+          "type": "story",
+          "settings": {
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "settings": {
+        "eyebrow": "STORIES",
+        "heading": "FR4ME בבית",
+        "inverse": false,
+        "spacing": "default"
       }
     },
     "custom_cta": {
@@ -121,12 +451,57 @@
     "ugc_grid": {
       "type": "image-grid",
       "blocks": {
-        "image_1": { "type": "image", "settings": { "alt": "", "link": "" } },
-        "image_2": { "type": "image", "settings": { "alt": "", "link": "" } },
-        "image_3": { "type": "image", "settings": { "alt": "", "link": "" } },
-        "image_4": { "type": "image", "settings": { "alt": "", "link": "" } }
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": ""
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": ""
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": ""
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": ""
+          }
+        },
+        "image_5": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": ""
+          }
+        },
+        "image_6": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "link": ""
+          }
+        }
       },
-      "block_order": ["image_1", "image_2", "image_3", "image_4"],
+      "block_order": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6"
+      ],
       "settings": {
         "eyebrow": "AT HOME WITH FR4ME",
         "heading": "בבתים שלכם",
@@ -134,27 +509,70 @@
         "profile_link": "",
         "columns": 4,
         "spacing": "default",
-        "line_top": false
+        "line_top": false,
+        "layout": "collage"
       }
     },
     "trust_bar": {
       "type": "trust-bar",
       "blocks": {
-        "shipping": { "type": "item", "settings": { "icon": "truck", "title": "משלוח חינם לכל הארץ", "text": "עד הבית, בכל רחבי ישראל" } },
-        "no_install": { "type": "item", "settings": { "icon": "box", "title": "ללא צורך בהתקנה", "text": "מגיע מוכן לשימוש" } },
-        "warranty": { "type": "item", "settings": { "icon": "shield", "title": "אחריות", "text": "על השלד והצביעה" } },
-        "made_in_israel": { "type": "item", "settings": { "icon": "pin", "title": "מיוצר בישראל", "text": "במפעל נובה" } }
+        "shipping": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "משלוח חינם לכל הארץ",
+            "text": "עד הבית, בכל רחבי ישראל"
+          }
+        },
+        "no_install": {
+          "type": "item",
+          "settings": {
+            "icon": "box",
+            "title": "ללא צורך בהתקנה",
+            "text": "מגיע מוכן לשימוש"
+          }
+        },
+        "warranty": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "אחריות",
+            "text": "על השלד והצביעה"
+          }
+        },
+        "made_in_israel": {
+          "type": "item",
+          "settings": {
+            "icon": "pin",
+            "title": "מיוצר בישראל",
+            "text": "במפעל נובה"
+          }
+        }
       },
-      "block_order": ["shipping", "no_install", "warranty", "made_in_israel"],
-      "settings": { "inverse": false, "spacing": "tight" }
+      "block_order": [
+        "shipping",
+        "no_install",
+        "warranty",
+        "made_in_israel"
+      ],
+      "settings": {
+        "inverse": false,
+        "spacing": "tight"
+      }
     }
   },
   "order": [
-    "hero",
-    "product_lines",
-    "featured_products",
+    "slideshow",
+    "marquee_lines",
+    "mosaic",
+    "product_tabs",
+    "shop_the_look",
+    "marquee_statement",
     "nova_story",
+    "before_after",
     "indoor_outdoor",
+    "hover_list",
+    "video_stories",
     "custom_cta",
     "ugc_grid",
     "trust_bar"

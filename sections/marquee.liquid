@@ -1,0 +1,198 @@
+{{ 'section-editorial.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign bg = section.settings.background_image
+  assign repeat = section.settings.repeat
+  capture items
+    for block in section.blocks
+      case block.type
+        when 'text'
+          assign safe_text = block.settings.text | escape
+          echo '<span class="marquee__item">' | append: safe_text | append: '</span>'
+        when 'image'
+          if block.settings.image != blank
+            echo '<span class="marquee__item marquee__item--image">'
+            echo block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', height: 200, sizes: '200px'
+            echo '</span>'
+          endif
+      endcase
+      if section.settings.separator != 'none'
+        echo '<span class="marquee__sep marquee__sep--' | append: section.settings.separator | append: '" aria-hidden="true">'
+        case section.settings.separator
+          when 'star'
+            echo '✳'
+          when 'slash'
+            echo '/'
+          when 'dot'
+            echo '·'
+        endcase
+        echo '</span>'
+      endif
+    endfor
+  endcapture
+  assign plain_text = ''
+  for block in section.blocks
+    if block.type == 'text'
+      assign plain_text = plain_text | append: block.settings.text | append: ' · '
+    endif
+  endfor
+-%}
+
+<section
+  class="marquee marquee--{{ section.settings.size }} marquee--{{ section.settings.style }}{% if section.settings.inverse %} color-inverse{% endif %}{% if bg != blank %} marquee--has-image color-inverse{% endif %}{% if section.settings.border %} marquee--border{% endif %}{% if section.settings.reverse %} marquee--reverse{% endif %} spacing-{{ section.settings.spacing }}"
+  style="--marquee-speed: {{ section.settings.speed }}s;{% if bg != blank %} --marquee-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};{% endif %}"
+>
+  {%- if bg != blank -%}
+    <div class="marquee__bg">
+      {% render 'image', image: bg, sizes: '100vw' %}
+    </div>
+  {%- endif -%}
+
+  {%- if plain_text != blank -%}
+    <p class="visually-hidden">{{ plain_text | escape }}</p>
+  {%- endif -%}
+
+  <div class="marquee__viewport" aria-hidden="true">
+    <div class="marquee__track">
+      {%- for i in (1..2) -%}
+        <div class="marquee__group">
+          {%- for r in (1..repeat) -%}
+            {{ items }}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if bg != blank and section.settings.text != blank or bg != blank and section.settings.button_label != blank -%}
+    <div class="marquee__content page-width">
+      {%- if section.settings.text != blank -%}
+        <p class="marquee__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a href="{{ section.settings.button_link }}" class="link">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Scrolling text",
+  "class": "section-marquee",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Text size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "xl", "label": "Extra large" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Text style",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "muted", "label": "Light grey" },
+        { "value": "outline", "label": "Hairline outline" }
+      ],
+      "default": "muted"
+    },
+    {
+      "type": "select",
+      "id": "separator",
+      "label": "Separator",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "frame", "label": "Square frame" },
+        { "value": "star", "label": "Star" },
+        { "value": "slash", "label": "Slash" },
+        { "value": "dot", "label": "Dot" }
+      ],
+      "default": "frame"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per loop",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "s",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "repeat",
+      "label": "Repeat items",
+      "info": "Increase if the line has gaps on wide screens.",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    { "type": "checkbox", "id": "reverse", "label": "Reverse direction", "default": false },
+    { "type": "checkbox", "id": "inverse", "label": "Black background", "default": false },
+    { "type": "checkbox", "id": "border", "label": "Hairlines above and below", "default": false },
+    { "type": "header", "content": "Background image (optional)" },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Image",
+      "info": "Turns the strip into a full-width banner with the text scrolling over the image."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Image darkening",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    { "type": "text", "id": "text", "label": "Text under the scrolling line" },
+    { "type": "text", "id": "button_label", "label": "Link label" },
+    { "type": "url", "id": "button_link", "label": "Link" },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "tight"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "ALUMINUM HOME OBJECTS" }]
+    },
+    {
+      "type": "image",
+      "name": "Logo / image",
+      "settings": [{ "type": "image_picker", "id": "image", "label": "Image", "info": "Shown at text height. Transparent PNG or SVG works best." }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling text",
+      "blocks": [
+        { "type": "text", "settings": { "text": "ALUMINUM HOME OBJECTS" } },
+        { "type": "text", "settings": { "text": "MADE IN ISRAEL" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

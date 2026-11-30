@@ -1,0 +1,133 @@
+{{ 'section-editorial.css' | asset_url | stylesheet_tag }}
+
+<section class="editorial-rows spacing-{{ section.settings.spacing }}">
+  <div class="{% unless section.settings.full_bleed %}page-width{% endunless %}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign c = block.settings.collection
+        assign row_image = block.settings.image | default: c.featured_image
+        assign row_title = block.settings.heading | default: c.title
+        assign row_link = block.settings.link | default: c.url
+        assign image_end = false
+        assign odd = forloop.index0 | modulo: 2
+        if section.settings.start_with == 'end' and odd == 0
+          assign image_end = true
+        elsif section.settings.start_with == 'start' and odd == 1
+          assign image_end = true
+        endif
+      -%}
+      <article class="editorial-row{% if image_end %} editorial-row--image-end{% endif %} editorial-row--{{ section.settings.panel }}" {{ block.shopify_attributes }}>
+        <div class="editorial-row__media media ratio-{{ section.settings.image_ratio }}">
+          {%- if row_image != blank -%}
+            {% render 'image', image: row_image, sizes: '(min-width: 750px) 50vw, 100vw', alt: row_title %}
+          {%- else -%}
+            {%- assign ph_n = forloop.index0 | modulo: 2 | plus: 1 -%}
+            {%- assign ph = 'lifestyle-' | append: ph_n -%}
+            {{ ph | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        <div class="editorial-row__panel{% if section.settings.panel == 'inverse' %} color-inverse{% endif %}">
+          <div class="editorial-row__text reveal">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="label">{{ block.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if row_title != blank -%}
+              <h2 class="h1 editorial-row__title">{{ row_title | escape }}</h2>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="rte">{{ block.settings.text }}</div>
+            {%- elsif c.description != blank -%}
+              <div class="rte">{{ c.description | strip_html | truncatewords: 50 }}</div>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank and row_link != blank -%}
+              <div>
+                <a href="{{ row_link }}" class="button{% unless section.settings.panel == 'inverse' %} button--secondary{% endunless %}">
+                  {{- block.settings.button_label | escape -}}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Alternating rows",
+  "class": "section-editorial-rows",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "start_with",
+      "label": "First image position",
+      "options": [
+        { "value": "start", "label": "Start" },
+        { "value": "end", "label": "End" }
+      ],
+      "default": "end"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "landscape", "label": "Landscape" },
+        { "value": "portrait", "label": "Portrait" }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "select",
+      "id": "panel",
+      "label": "Text panel",
+      "options": [
+        { "value": "plain", "label": "White" },
+        { "value": "surface", "label": "Light grey" },
+        { "value": "inverse", "label": "Black" }
+      ],
+      "default": "surface"
+    },
+    { "type": "checkbox", "id": "full_bleed", "label": "Full width", "default": true },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "none"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection (optional)", "info": "Fills image, title, text and link when left empty below." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "INTRODUCING" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "לקולקציה" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Alternating rows",
+      "blocks": [
+        { "type": "row", "settings": { "heading": "SE4T" } },
+        { "type": "row", "settings": { "heading": "T4BLE" } },
+        { "type": "row", "settings": { "heading": "W4LL" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

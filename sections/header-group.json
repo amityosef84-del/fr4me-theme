@@ -7,15 +7,38 @@
       "blocks": {
         "announcement_1": {
           "type": "announcement",
-          "settings": { "text": "משלוח חינם לכל הארץ · ללא צורך בהתקנה", "link": "" }
+          "settings": {
+            "text": "משלוח חינם לכל הארץ · ללא צורך בהתקנה",
+            "link": ""
+          }
         },
         "announcement_2": {
           "type": "announcement",
-          "settings": { "text": "מידות מיוחדות בהזמנה אישית", "link": "shopify://pages/custom" }
+          "settings": {
+            "text": "מידות מיוחדות בהזמנה אישית",
+            "link": "shopify://pages/custom"
+          }
+        },
+        "announcement_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "מיוצר בישראל במפעל נובה",
+            "link": ""
+          }
         }
       },
-      "block_order": ["announcement_1", "announcement_2"],
-      "settings": { "inverse": true, "autoplay": true, "speed": 5 }
+      "block_order": [
+        "announcement_1",
+        "announcement_2",
+        "announcement_3"
+      ],
+      "settings": {
+        "inverse": true,
+        "autoplay": true,
+        "speed": 5,
+        "mode": "marquee",
+        "marquee_speed": 45
+      }
     },
     "header": {
       "type": "header",
@@ -30,5 +53,8 @@
       }
     }
   },
-  "order": ["announcement_bar", "header"]
+  "order": [
+    "announcement_bar",
+    "header"
+  ]
 }

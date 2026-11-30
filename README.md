@@ -45,6 +45,22 @@ shopify theme check                                   # lint (currently 0 errors
 shopify theme push --unpublished                      # upload as a new unpublished theme
 ```
 
+### Editorial sections (theme editor › Add section)
+
+| Section | What it does |
+|---|---|
+| Slideshow | Full-screen hero with several slides, progress-line dots, arrows, swipe and autoplay |
+| Scrolling text | Marquee line of text and/or logos; sizes up to extra large, hairline-outline style, optional background image |
+| Collection mosaic | Offset editorial grid of collections (large and small tiles) with product counts |
+| Collection hover list | Large uppercase list of lines; hovering swaps the image |
+| Product tabs | Products by line in tabs; "editorial" layout mixes wide and regular cards |
+| Shop the look | Room image with product points; clicking a point shows that product in the carousel |
+| Before / after | Drag slider comparing two photos (e.g. a room with and without a W4LL screen) |
+| Video stories | Vertical video carousel; the centered video plays and each one links to a product |
+| Alternating rows | Full-width image/text rows that alternate sides; can be filled from a collection |
+
+Also available: a carousel layout for **Featured products**, a collage layout for **Instagram / UGC grid**, a continuous scrolling mode for the **Announcement bar**, and a two-row header (logo above the menu).
+
 ### 3. Product metafields
 
 Create them in **Settings → Custom data → Products → Add definition**. Namespace and key must match exactly.
@@ -145,6 +161,10 @@ npm install -g @shopify/cli
 shopify theme dev --store your-store.myshopify.com
 shopify theme check
 ```
+
+### סקשנים עריכתיים
+
+בעורך הערכה (Add section) זמינים גם: Slideshow (סליידר ראשי), Scrolling text (פס טקסט נע), Collection mosaic (גריד קולקציות מדורג), Collection hover list (רשימת קווים עם החלפת תמונה במעבר עכבר), Product tabs (מוצרים בלשוניות לפי קו), Shop the look (תמונת חלל עם נקודות מוצר), Before / after (השוואת לפני ואחרי), Video stories (קרוסלת וידאו עם מוצר), Alternating rows (שורות תמונה וטקסט לסירוגין).
 
 ### 3. שדות מטא (Metafields) למוצרים
 

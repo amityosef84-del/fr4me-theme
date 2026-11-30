@@ -1,0 +1,104 @@
+{{ 'section-editorial.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections.js' | asset_url }}" defer="defer"></script>
+
+<section class="before-after-section spacing-{{ section.settings.spacing }}{% if section.settings.inverse %} color-inverse{% endif %}">
+  <div class="page-width page-width--medium">
+    <before-after class="before-after media ratio-{{ section.settings.image_ratio }} reveal" style="--position: {{ section.settings.start }}%;" dir="ltr">
+      <div class="before-after__after">
+        {%- if section.settings.image_after != blank -%}
+          {% render 'image', image: section.settings.image_after, sizes: '(min-width: 1200px) 1150px, 100vw' %}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        {%- if section.settings.label_after != blank -%}
+          <span class="before-after__label before-after__label--after">{{ section.settings.label_after | escape }}</span>
+        {%- endif -%}
+      </div>
+      <div class="before-after__before" aria-hidden="true">
+        {%- if section.settings.image_before != blank -%}
+          {% render 'image', image: section.settings.image_before, sizes: '(min-width: 1200px) 1150px, 100vw' %}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        {%- if section.settings.label_before != blank -%}
+          <span class="before-after__label before-after__label--before">{{ section.settings.label_before | escape }}</span>
+        {%- endif -%}
+      </div>
+      <span class="before-after__handle" aria-hidden="true"><span></span></span>
+      <label class="visually-hidden" for="BeforeAfter-{{ section.id }}">{{ 'sections.before_after.slider' | t }}</label>
+      <input
+        id="BeforeAfter-{{ section.id }}"
+        class="before-after__range"
+        type="range"
+        min="0"
+        max="100"
+        value="{{ section.settings.start }}"
+      >
+    </before-after>
+
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="before-after__caption text-center stack reveal" style="--stack-space: 16px;">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte text-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+          <a href="{{ section.settings.link }}" class="link">{{ section.settings.link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Before / after",
+  "class": "section-before-after",
+  "settings": [
+    { "type": "image_picker", "id": "image_before", "label": "Before image" },
+    { "type": "image_picker", "id": "image_after", "label": "After image", "info": "Use the same size and angle as the before image." },
+    { "type": "text", "id": "label_before", "label": "Before label", "default": "לפני" },
+    { "type": "text", "id": "label_after", "label": "After label", "default": "עם FR4ME W4LL" },
+    {
+      "type": "range",
+      "id": "start",
+      "label": "Starting position",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "wide", "label": "Wide (16:9)" },
+        { "value": "landscape", "label": "Landscape (4:3)" },
+        { "value": "square", "label": "Square" }
+      ],
+      "default": "wide"
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "אותו חדר, מסגרת אחרת" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>מחיצת משרבייה עומדת מחלקת את החלל בלי קירות, בלי קידוח ובלי שיפוץ.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "ל-W4LL" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "inverse", "label": "Black background", "default": false },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    }
+  ],
+  "presets": [{ "name": "Before / after" }]
+}
+{% endschema %}

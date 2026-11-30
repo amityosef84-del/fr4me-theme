@@ -1,0 +1,144 @@
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-editorial.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sections.js' | asset_url }}" defer="defer"></script>
+
+<section class="look spacing-{{ section.settings.spacing }}">
+  <look-hotspots class="look__inner page-width{% if section.settings.image_position == 'start' %} look--image-start{% endif %}">
+    <div class="look__panel">
+      <div class="look__intro">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="label">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      <scroll-carousel class="look__carousel">
+        <ul class="look__track list-unstyled" role="list" data-carousel-track>
+          {%- for block in section.blocks -%}
+            <li class="look__card" data-hotspot-card="{{ block.id }}" {{ block.shopify_attributes }}>
+              {% render 'product-card', product: block.settings.product, sizes: '(min-width: 990px) 20vw, 60vw', placeholder_index: forloop.index %}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if section.blocks.size > 1 -%}
+          <div class="look__arrows">
+            <button type="button" class="square-arrow square-arrow--button" data-carousel-prev>
+              {% render 'icon', name: 'arrow-back' %}
+              <span class="visually-hidden">{{ 'sections.carousel.previous' | t }}</span>
+            </button>
+            <button type="button" class="square-arrow square-arrow--button" data-carousel-next>
+              {% render 'icon', name: 'arrow' %}
+              <span class="visually-hidden">{{ 'sections.carousel.next' | t }}</span>
+            </button>
+          </div>
+        {%- endif -%}
+      </scroll-carousel>
+    </div>
+
+    <div class="look__image">
+      <div class="media ratio-{{ section.settings.image_ratio }}">
+        {%- if section.settings.image != blank -%}
+          {% render 'image', image: section.settings.image, sizes: '(min-width: 990px) 55vw, 100vw' %}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- assign hotspot_title = block.settings.product.title | default: block.settings.label -%}
+          <button
+            type="button"
+            class="look__dot"
+            style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%;"
+            data-hotspot="{{ block.id }}"
+            aria-pressed="false"
+            aria-label="{{ 'sections.shop_the_look.show_product' | t: product: hotspot_title }}"
+          ></button>
+        {%- endfor -%}
+      </div>
+    </div>
+  </look-hotspots>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the look",
+  "class": "section-shop-the-look",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SHOP THE LOOK" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "החלל כולו, מוצר אחר מוצר" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "landscape", "label": "Landscape" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "end", "label": "End" },
+        { "value": "start", "label": "Start" }
+      ],
+      "default": "end"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "tight", "label": "Tight" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Product point",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "label", "label": "Label (if no product)" },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Horizontal position (from left)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Vertical position (from top)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop the look",
+      "blocks": [
+        { "type": "hotspot", "settings": { "x": 35, "y": 60 } },
+        { "type": "hotspot", "settings": { "x": 68, "y": 45 } }
+      ]
+    }
+  ]
+}
+{% endschema %}
