@@ -1,0 +1,115 @@
+{%- if section.blocks.size > 0 -%}
+  {%- style -%}
+    .announcement-bar { font-size: 0.68rem; font-weight: var(--font-weight-strong); letter-spacing: var(--label-spacing); text-transform: uppercase; }
+    .announcement-bar__inner { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; }
+    .announcement-bar__slides { display: grid; flex: 1; text-align: center; }
+    .announcement-bar__slide { grid-area: 1 / 1; padding-block: 10px; opacity: 0; visibility: hidden; transition: opacity var(--duration) var(--ease), visibility 0s linear var(--duration); }
+    .announcement-bar__slide.is-active { opacity: 1; visibility: visible; transition: opacity var(--duration) var(--ease); }
+    .announcement-bar__slide a { text-decoration: none; border-block-end: 1px solid currentColor; }
+    .announcement-bar .icon-button { width: 36px; height: 36px; flex: none; }
+    .announcement-bar .icon { width: 14px; height: 14px; }
+  {%- endstyle -%}
+  <announcement-bar
+    class="announcement-bar{% if section.settings.inverse %} color-inverse{% endif %}"
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-speed="{{ section.settings.speed }}"
+    role="region"
+    aria-label="{{ 'general.announcement.label' | t }}"
+  >
+    <div class="announcement-bar__inner page-width">
+      {%- if section.blocks.size > 1 -%}
+        <button type="button" class="icon-button" data-prev>
+          {% render 'icon', name: 'arrow-back' %}
+          <span class="visually-hidden">{{ 'general.announcement.previous' | t }}</span>
+        </button>
+      {%- endif -%}
+      <div class="announcement-bar__slides">
+        {%- for block in section.blocks -%}
+          <p
+            class="announcement-bar__slide{% if forloop.first %} is-active{% endif %}"
+            data-slide
+            aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.link != blank -%}
+              <a
+                href="{{ block.settings.link }}"
+                {% unless forloop.first %}
+                  tabindex="-1"
+                {% endunless %}
+              >
+                {{- block.settings.text | escape -}}
+              </a>
+            {%- else -%}
+              {{- block.settings.text | escape -}}
+            {%- endif -%}
+          </p>
+        {%- endfor -%}
+      </div>
+      {%- if section.blocks.size > 1 -%}
+        <button type="button" class="icon-button" data-next>
+          {% render 'icon', name: 'arrow' %}
+          <span class="visually-hidden">{{ 'general.announcement.next' | t }}</span>
+        </button>
+      {%- endif -%}
+    </div>
+  </announcement-bar>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "announcement-bar-section",
+  "max_blocks": 6,
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "inverse",
+      "label": "Black background",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Rotate messages automatically",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per message",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "משלוח חינם לכל הארץ"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [{ "type": "announcement" }]
+    }
+  ]
+}
+{% endschema %}

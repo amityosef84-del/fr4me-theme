@@ -1,0 +1,36 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu_1": {
+          "type": "menu",
+          "settings": { "heading": "קולקציות", "menu": "main-menu" }
+        },
+        "menu_2": {
+          "type": "menu",
+          "settings": { "heading": "מידע", "menu": "footer" }
+        }
+      },
+      "block_order": ["menu_1", "menu_2"],
+      "settings": {
+        "inverse": false,
+        "show_logo": true,
+        "tagline": "",
+        "brand_text": "<p>חפצי בית מאלומיניום. עיצוב שקט, ייצור ישראלי.</p>",
+        "parent_line": "מבית נובה עיצוב באלומיניום",
+        "parent_link": "",
+        "newsletter_enable": true,
+        "newsletter_heading": "ניוזלטר",
+        "newsletter_text": "<p>קולקציות חדשות, השקות ופרויקטים. בלי רעש.</p>",
+        "show_social": true,
+        "show_localization": true,
+        "show_payment": true,
+        "show_policies": true
+      }
+    }
+  },
+  "order": ["footer"]
+}

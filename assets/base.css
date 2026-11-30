@@ -123,14 +123,14 @@ h1, h2, h3, h4, .h0, .h1, .h2, .h3, .h4 {
 .section--line-top { border-block-start: var(--line-soft); }
 .section--line-bottom { border-block-end: var(--line-soft); }
 
-.section-header {
+.section-heading {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
   gap: 16px 32px;
   margin-block-end: clamp(28px, 4vw, 56px);
 }
-.section-header--center { flex-direction: column; align-items: center; text-align: center; }
-.section-header__text { max-width: 560px; }
-.section-header .label { margin-block-end: 12px; }
+.section-heading--center { flex-direction: column; align-items: center; text-align: center; }
+.section-heading__text { max-width: 560px; }
+.section-heading .label { margin-block-end: 12px; }
 
 .color-inverse {
   --color-fg: var(--color-inverse-fg);

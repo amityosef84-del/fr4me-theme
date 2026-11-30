@@ -1,0 +1,82 @@
+{%- comment -%}
+  One cart line. Shared by the cart drawer and the cart page.
+  - item: line item
+  - index: forloop.index
+  - context: 'drawer' | 'page'
+{%- endcomment -%}
+<li class="cart-item" data-key="{{ item.key }}">
+  <a href="{{ item.url }}" class="cart-item__media media ratio-portrait" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {% render 'image', image: item.image, sizes: '120px', widths: '120, 240, 360', alt: item.product.title %}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+
+  <div class="cart-item__details">
+    <div class="cart-item__header">
+      <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+      <div class="cart-item__price">
+        {%- if item.original_line_price != item.final_line_price -%}
+          <s class="price__compare">{{ item.original_line_price | money }}</s>
+        {%- endif -%}
+        <span>{{ item.final_line_price | money }}</span>
+      </div>
+    </div>
+
+    {%- unless item.product.has_only_default_variant -%}
+      <dl class="cart-item__options text-muted">
+        {%- for option in item.options_with_values -%}
+          <div>
+            <dt>{{ option.name }}:</dt>
+            <dd>{{ option.value }}</dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+    {%- endunless -%}
+
+    {%- for property in item.properties -%}
+      {%- assign first_char = property.first | slice: 0 -%}
+      {%- if property.last != blank and first_char != '_' -%}
+        <p class="cart-item__property text-muted text-small">{{ property.first }}: {{ property.last }}</p>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if item.selling_plan_allocation -%}
+      <p class="text-muted text-small">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+    {%- endif -%}
+
+    {%- for discount in item.line_level_discount_allocations -%}
+      <p class="text-small">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</p>
+    {%- endfor -%}
+
+    <div class="cart-item__actions">
+      <div class="quantity quantity--small">
+        <button type="button" class="quantity__button" data-qty-change="-1" data-key="{{ item.key }}">
+          {% render 'icon', name: 'minus' %}
+          <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: item.product.title }}</span>
+        </button>
+        <label class="visually-hidden" for="Quantity-{{ context }}-{{ index }}">{{ 'products.product.quantity.label' | t }}</label>
+        <input
+          class="quantity__input"
+          type="number"
+          id="Quantity-{{ context }}-{{ index }}"
+          name="updates[]"
+          value="{{ item.quantity }}"
+          min="0"
+          inputmode="numeric"
+          data-qty-input
+          data-key="{{ item.key }}"
+        >
+        <button type="button" class="quantity__button" data-qty-change="1" data-key="{{ item.key }}">
+          {% render 'icon', name: 'plus' %}
+          <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: item.product.title }}</span>
+        </button>
+      </div>
+      <a href="{{ item.url_to_remove }}" class="cart-item__remove" data-cart-remove data-key="{{ item.key }}">
+        {{- 'cart.general.remove' | t -}}
+        <span class="visually-hidden">{{ item.product.title | escape }}</span>
+      </a>
+    </div>
+  </div>
+</li>

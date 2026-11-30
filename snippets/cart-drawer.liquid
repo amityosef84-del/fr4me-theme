@@ -1,0 +1,85 @@
+{%- comment -%}
+  Cart drawer. The [data-cart-region="drawer"] part is re-rendered through the
+  Section Rendering API (sections/cart-drawer.liquid) after every cart change.
+{%- endcomment -%}
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+
+<cart-drawer
+  id="CartDrawer"
+  class="drawer cart-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="CartDrawerTitle"
+  aria-hidden="true"
+>
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" tabindex="-1">
+    <div class="drawer__header">
+      <h2 id="CartDrawerTitle" class="label">{{ 'cart.general.title' | t }}</h2>
+      <button type="button" class="icon-button" data-drawer-close>
+        {% render 'icon', name: 'close' %}
+        <span class="visually-hidden">{{ 'cart.general.close' | t }}</span>
+      </button>
+    </div>
+
+    <div class="cart-drawer__region" data-cart-region="drawer" data-cart-item-count="{{ cart.item_count }}">
+      {%- if cart.item_count == 0 -%}
+        <div class="drawer__body cart-empty">
+          <p class="h3">{{ 'cart.general.empty' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.general.continue_shopping' | t }}</a>
+        </div>
+      {%- else -%}
+        <cart-items class="drawer__body cart-drawer__items" data-context="drawer">
+          {% render 'free-shipping' %}
+          <ul class="cart-items list-unstyled" role="list">
+            {%- for item in cart.items -%}
+              {% render 'cart-line-item', item: item, index: forloop.index, context: 'drawer' %}
+            {%- endfor -%}
+          </ul>
+        </cart-items>
+
+        <div class="drawer__footer cart-summary">
+          {%- if settings.show_cart_note -%}
+            <details class="accordion cart-note-toggle">
+              <summary>
+                <span class="accordion__title">{{ 'cart.general.note' | t }}</span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </summary>
+              <cart-note class="field">
+                <label class="visually-hidden" for="CartDrawerNote">{{ 'cart.general.note' | t }}</label>
+                <textarea id="CartDrawerNote" name="note" form="CartDrawerForm" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+              </cart-note>
+            </details>
+          {%- endif -%}
+
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="cart-summary__discounts list-unstyled" role="list">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li class="cart-summary__row">
+                  <span>{{ discount.title }}</span>
+                  <span>−{{ discount.total_allocated_amount | money }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <div class="cart-summary__row cart-summary__total">
+            <span class="label">{{ 'cart.general.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </div>
+          <p class="text-muted text-small cart-summary__note">
+            {%- if cart.taxes_included -%}
+              {{- 'cart.general.taxes_included_shipping_at_checkout' | t -}}
+            {%- else -%}
+              {{- 'cart.general.taxes_and_shipping_at_checkout' | t -}}
+            {%- endif -%}
+          </p>
+          <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" novalidate>
+            <button type="submit" name="checkout" class="button button--full">{{ 'cart.general.checkout' | t }}</button>
+          </form>
+          <a href="{{ routes.cart_url }}" class="cart-summary__view link">{{ 'cart.general.view_cart' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</cart-drawer>

@@ -1,0 +1,318 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign overlay = false
+  if section.settings.transparent_on_home and template.name == 'index'
+    assign overlay = true
+  endif
+  assign menu = section.settings.menu
+-%}
+
+<site-header
+  class="site-header site-header--logo-{{ section.settings.logo_position }}{% if section.settings.sticky %} site-header--sticky{% endif %}{% if overlay %} site-header--overlay{% endif %}{% if section.settings.show_border %} site-header--border{% endif %}"
+>
+  <div class="site-header__inner page-width">
+    <div class="site-header__start large-up-hide">
+      <button
+        type="button"
+        class="icon-button"
+        aria-controls="MenuDrawer"
+        aria-expanded="false"
+        data-drawer-open="MenuDrawer"
+      >
+        {% render 'icon', name: 'menu' %}
+        <span class="visually-hidden">{{ 'general.navigation.open_menu' | t }}</span>
+      </button>
+    </div>
+
+    <div class="site-header__logo">
+      <a href="{{ routes.root_url }}" class="logo">
+        {% render 'logo', variant: 'header', eager: true %}
+      </a>
+    </div>
+
+    {%- if menu != blank -%}
+      <nav class="site-header__nav header-menu medium-down-hide" aria-label="{{ 'general.navigation.main' | t }}">
+        <ul class="header-menu__list list-unstyled" role="list">
+          {%- for link in menu.links -%}
+            <li class="header-menu__item">
+              {%- if link.links != blank -%}
+                <details class="header-menu__details">
+                  <summary class="header-menu__link">
+                    <span>{{ link.title | escape }}</span>
+                    {% render 'icon', name: 'chevron', class: 'header-menu__chevron' %}
+                  </summary>
+                  <div class="header-menu__dropdown">
+                    <ul class="header-menu__columns page-width list-unstyled" role="list">
+                      {%- for child in link.links -%}
+                        <li>
+                          <a
+                            href="{{ child.url }}"
+                            class="header-menu__child"
+                            {% if child.current %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {{- child.title | escape -}}
+                          </a>
+                          {%- if child.links != blank -%}
+                            <ul class="header-menu__grandchildren list-unstyled" role="list">
+                              {%- for grandchild in child.links -%}
+                                <li>
+                                  <a
+                                    href="{{ grandchild.url }}"
+                                    {% if grandchild.current %}
+                                      aria-current="page"
+                                    {% endif %}
+                                  >
+                                    {{- grandchild.title | escape -}}
+                                  </a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </details>
+              {%- else -%}
+                <a
+                  href="{{ link.url }}"
+                  class="header-menu__link"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="site-header__end">
+      {%- if section.settings.show_search -%}
+        <button
+          type="button"
+          class="icon-button"
+          aria-controls="SearchDrawer"
+          aria-expanded="false"
+          data-drawer-open="SearchDrawer"
+        >
+          {% render 'icon', name: 'search' %}
+          <span class="visually-hidden">{{ 'general.search.open' | t }}</span>
+        </button>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+        <a href="{{ routes.account_url }}" class="icon-button small-hide">
+          {% render 'icon', name: 'account' %}
+          <span class="visually-hidden">
+            {%- if customer -%}
+              {{- 'customer.account.title' | t -}}
+            {%- else -%}
+              {{- 'customer.log_in' | t -}}
+            {%- endif -%}
+          </span>
+        </a>
+      {%- endif -%}
+
+      <a
+        href="{{ routes.cart_url }}"
+        class="icon-button header-cart"
+        {% if settings.cart_type == 'drawer' %}
+          data-drawer-open="CartDrawer" aria-controls="CartDrawer" aria-expanded="false" role="button"
+        {% endif %}
+      >
+        {% render 'icon', name: 'cart' %}
+        <span class="visually-hidden">{{ 'cart.general.title' | t }}</span>
+        <span class="header-cart__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>
+          {{- cart.item_count -}}
+        </span>
+        <span class="visually-hidden" data-cart-count-label>{{ 'cart.general.item_count' | t: count: cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</site-header>
+
+{%- comment -%} Mobile menu drawer {%- endcomment -%}
+<fr4me-drawer
+  id="MenuDrawer"
+  class="drawer drawer--start menu-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'general.navigation.menu' | t }}"
+  aria-hidden="true"
+>
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" tabindex="-1">
+    <div class="drawer__header">
+      <span class="label">{{ 'general.navigation.menu' | t }}</span>
+      <button type="button" class="icon-button" data-drawer-close>
+        {% render 'icon', name: 'close' %}
+        <span class="visually-hidden">{{ 'general.navigation.close_menu' | t }}</span>
+      </button>
+    </div>
+    <div class="drawer__body">
+      {%- if menu != blank -%}
+        <nav aria-label="{{ 'general.navigation.main' | t }}">
+          <ul class="menu-drawer__list list-unstyled" role="list">
+            {%- for link in menu.links -%}
+              <li>
+                {%- if link.links != blank -%}
+                  <details class="accordion menu-drawer__details">
+                    <summary>
+                      <span class="menu-drawer__link">{{ link.title | escape }}</span>
+                      <span class="accordion__icon" aria-hidden="true"></span>
+                    </summary>
+                    <ul class="menu-drawer__sublist list-unstyled" role="list">
+                      <li>
+                        <a href="{{ link.url }}" class="menu-drawer__sublink">{{ 'general.navigation.view_all' | t }}</a>
+                      </li>
+                      {%- for child in link.links -%}
+                        <li>
+                          <a
+                            href="{{ child.url }}"
+                            class="menu-drawer__sublink"
+                            {% if child.current %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {{- child.title | escape -}}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a
+                    href="{{ link.url }}"
+                    class="menu-drawer__link menu-drawer__link--top"
+                    {% if link.current %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    {{- link.title | escape -}}
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <div class="menu-drawer__utility">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="link">
+            {%- if customer -%}
+              {{- 'customer.account.title' | t -}}
+            {%- else -%}
+              {{- 'customer.log_in' | t -}}
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+        {% render 'localization-form', id: 'MenuDrawerLocalization' %}
+        {% render 'social-links' %}
+      </div>
+    </div>
+  </div>
+</fr4me-drawer>
+
+{%- comment -%} Search drawer {%- endcomment -%}
+{%- if section.settings.show_search -%}
+  <fr4me-drawer
+    id="SearchDrawer"
+    class="drawer drawer--top search-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ 'general.search.title' | t }}"
+    aria-hidden="true"
+  >
+    <div class="drawer__overlay" data-drawer-close></div>
+    <div class="drawer__panel" tabindex="-1">
+      <predictive-search class="search-drawer__inner page-width">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search-drawer__form">
+          <label class="visually-hidden" for="SearchDrawerInput">{{ 'general.search.title' | t }}</label>
+          {% render 'icon', name: 'search' %}
+          <input
+            id="SearchDrawerInput"
+            class="search-drawer__input"
+            type="search"
+            name="q"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            autocomplete="off"
+            data-autofocus
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="button" class="icon-button" data-drawer-close>
+            {% render 'icon', name: 'close' %}
+            <span class="visually-hidden">{{ 'general.search.close' | t }}</span>
+          </button>
+        </form>
+        <div class="search-drawer__results" data-predictive-results></div>
+        <p class="visually-hidden" role="status" aria-live="polite" data-predictive-status></p>
+      </predictive-search>
+    </div>
+  </fr4me-drawer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    {
+      "type": "select",
+      "id": "logo_position",
+      "label": "Logo position (desktop)",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "start", "label": "Start (right in Hebrew, left in English)" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "label": "Transparent over hero on home page",
+      "info": "Applies when the first section of the home page is a Hero.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Hairline under header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "info": "Requires customer accounts to be enabled.",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

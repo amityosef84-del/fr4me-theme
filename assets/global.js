@@ -178,6 +178,10 @@
       this.addEventListener('mouseleave', () => this.play());
       this.addEventListener('focusin', () => this.stop());
       this.addEventListener('focusout', () => this.play());
+      this.addEventListener('shopify:block:select', (e) => {
+        const i = this.slides.indexOf(e.target);
+        if (i > -1) this.go(i, true);
+      });
       if (this.dataset.autoplay === 'true' && !FR4ME.prefersReducedMotion()) this.play();
     }
 
