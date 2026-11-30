@@ -496,7 +496,7 @@
 
   {%- comment -%} ============ Sticky add to cart (mobile) ============ {%- endcomment -%}
   {%- if section.settings.sticky_atc -%}
-    <sticky-atc class="sticky-atc" data-form-id="{{ product_form_id }}" hidden>
+    <sticky-atc class="sticky-atc" data-form-id="{{ product_form_id }}" aria-hidden="true" hidden>
       <div class="sticky-atc__inner" data-variant-region="sticky">
         <div class="sticky-atc__info">
           <p class="sticky-atc__title">{{ product.title | escape }}</p>
@@ -506,6 +506,7 @@
           type="submit"
           form="{{ product_form_id }}"
           class="button sticky-atc__button"
+          tabindex="-1"
           {% unless current_variant.available %}
             disabled aria-disabled="true"
           {% endunless %}

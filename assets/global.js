@@ -168,6 +168,11 @@
   /* ---------- Announcement rotator ---------- */
   class AnnouncementBar extends HTMLElement {
     connectedCallback() {
+      // Expose the bar height so a full-screen hero can fit the first screen exactly.
+      const setHeight = () =>
+        document.documentElement.style.setProperty('--announcement-height', `${Math.round(this.getBoundingClientRect().height)}px`);
+      new ResizeObserver(setHeight).observe(this);
+      setHeight();
       this.slides = Array.from(this.querySelectorAll('[data-slide]'));
       if (this.slides.length < 2) return;
       this.index = 0;

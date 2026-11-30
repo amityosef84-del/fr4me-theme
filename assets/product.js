@@ -210,20 +210,38 @@
   class StickyAtc extends HTMLElement {
     connectedCallback() {
       const form = document.getElementById(this.dataset.formId);
-      const target = form?.querySelector('[data-add-button]') || form;
-      if (!target || !('IntersectionObserver' in window)) return;
+      this.target = form?.querySelector('[data-add-button]') || form;
+      if (!this.target) return;
       this.hidden = false;
-      this.observer = new IntersectionObserver(([entry]) => {
-        const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        this.classList.toggle('is-visible', passed);
-        this.setAttribute('aria-hidden', String(!passed));
-        this.querySelectorAll('button').forEach((b) => (b.tabIndex = passed ? 0 : -1));
-      });
-      this.observer.observe(target);
+      this.ticking = false;
+      this.onScroll = () => {
+        if (this.ticking) return;
+        this.ticking = true;
+        requestAnimationFrame(() => {
+          this.ticking = false;
+          this.update();
+        });
+      };
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+      window.addEventListener('resize', this.onScroll, { passive: true });
+      this.update();
+    }
+
+    update() {
+      // Show only once the main add-to-cart button has scrolled above the viewport.
+      const target = this.target.isConnected ? this.target : document.getElementById(this.dataset.formId)?.querySelector('[data-add-button]');
+      if (!target) return;
+      this.target = target;
+      const passed = target.getBoundingClientRect().bottom < 0;
+      if (passed === this.classList.contains('is-visible')) return;
+      this.classList.toggle('is-visible', passed);
+      this.setAttribute('aria-hidden', String(!passed));
+      this.querySelectorAll('button').forEach((b) => (b.tabIndex = passed ? 0 : -1));
     }
 
     disconnectedCallback() {
-      this.observer?.disconnect();
+      window.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('resize', this.onScroll);
     }
   }
   if (!customElements.get('sticky-atc')) customElements.define('sticky-atc', StickyAtc);
