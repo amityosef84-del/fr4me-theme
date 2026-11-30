@@ -1,0 +1,91 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+
+<div class="main-cart page-width spacing-tight" data-cart-section-id="{{ section.id }}">
+  <h1 class="h1 page-title text-center">{{ 'cart.general.title' | t }}</h1>
+
+  <div data-cart-region="page">
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-empty">
+        <p class="h3">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.general.continue_shopping' | t }}</a>
+        {%- if shop.customer_accounts_enabled and customer == null -%}
+          <p class="text-muted text-small">
+            {{ 'cart.general.login_prompt_html' | t: link: routes.account_login_url }}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="main-cart__layout" novalidate>
+        <cart-items class="main-cart__items" data-context="page">
+          {%- if section.settings.show_free_shipping -%}
+            {% render 'free-shipping' %}
+          {%- endif -%}
+          <ul class="cart-items list-unstyled" role="list">
+            {%- for item in cart.items -%}
+              {% render 'cart-line-item', item: item, index: forloop.index, context: 'page' %}
+            {%- endfor -%}
+          </ul>
+          <noscript>
+            <button type="submit" name="update" class="button button--secondary">{{ 'cart.general.update' | t }}</button>
+          </noscript>
+        </cart-items>
+
+        <div class="main-cart__summary cart-summary">
+          {%- if settings.show_cart_note -%}
+            <cart-note class="field">
+              <label class="field__label" for="CartPageNote">{{ 'cart.general.note' | t }}</label>
+              <textarea id="CartPageNote" name="note" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+            </cart-note>
+          {%- endif -%}
+
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="cart-summary__discounts list-unstyled" role="list">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li class="cart-summary__row">
+                  <span>{{ discount.title }}</span>
+                  <span>−{{ discount.total_allocated_amount | money }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <div class="cart-summary__row cart-summary__total">
+            <span class="label">{{ 'cart.general.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </div>
+          <p class="text-muted text-small cart-summary__note">
+            {%- if cart.taxes_included -%}
+              {{- 'cart.general.taxes_included_shipping_at_checkout' | t -}}
+            {%- else -%}
+              {{- 'cart.general.taxes_and_shipping_at_checkout' | t -}}
+            {%- endif -%}
+          </p>
+          <button type="submit" name="checkout" class="button button--full">{{ 'cart.general.checkout' | t }}</button>
+          {%- if additional_checkout_buttons and section.settings.show_additional_checkout -%}
+            <div class="cart-summary__additional">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+          {%- if section.settings.trust_text != blank -%}
+            <div class="rte text-muted text-small">{{ section.settings.trust_text }}</div>
+          {%- endif -%}
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "class": "section-main-cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_free_shipping", "label": "Show free-shipping message", "default": true },
+    { "type": "checkbox", "id": "show_additional_checkout", "label": "Show express checkout buttons", "default": false },
+    {
+      "type": "richtext",
+      "id": "trust_text",
+      "label": "Text under checkout",
+      "default": "<p>משלוח חינם לכל הארץ · ללא צורך בהתקנה · תשלום מאובטח</p>"
+    }
+  ]
+}
+{% endschema %}

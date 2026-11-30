@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "show_free_shipping": true,
+        "show_additional_checkout": false,
+        "trust_text": "<p>משלוח חינם לכל הארץ · ללא צורך בהתקנה · תשלום מאובטח</p>"
+      }
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "SELECTED",
+        "heading": "אולי יעניין אותך",
+        "collection": "all",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_view_all": false,
+        "spacing": "default",
+        "line_top": true
+      }
+    }
+  },
+  "order": ["main", "featured"]
+}

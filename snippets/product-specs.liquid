@@ -1,0 +1,99 @@
+{%- comment -%}
+  Spec table from product metafields (namespace "custom").
+  - product
+  - group: 'dimensions' | 'materials'
+  Dimensions: width, depth, height (cm), weight (kg), dimension_image (file)
+  Materials: material, finish, indoor_outdoor
+{%- endcomment -%}
+{%- liquid
+  assign specs = product.metafields.custom
+-%}
+{%- if group == 'dimensions' -%}
+  {%- if specs.width != blank or specs.depth != blank or specs.height != blank or specs.weight != blank -%}
+    <table class="spec-table">
+      <tbody>
+        {%- if specs.width != blank -%}
+          <tr>
+            <th scope="row">{{ 'products.specs.width' | t }}</th>
+            <td>{% render 'metafield-value', mf: specs.width, unit: 'cm' %}</td>
+          </tr>
+        {%- endif -%}
+        {%- if specs.depth != blank -%}
+          <tr>
+            <th scope="row">{{ 'products.specs.depth' | t }}</th>
+            <td>{% render 'metafield-value', mf: specs.depth, unit: 'cm' %}</td>
+          </tr>
+        {%- endif -%}
+        {%- if specs.height != blank -%}
+          <tr>
+            <th scope="row">{{ 'products.specs.height' | t }}</th>
+            <td>{% render 'metafield-value', mf: specs.height, unit: 'cm' %}</td>
+          </tr>
+        {%- endif -%}
+        {%- if specs.weight != blank -%}
+          <tr>
+            <th scope="row">{{ 'products.specs.weight' | t }}</th>
+            <td>{% render 'metafield-value', mf: specs.weight, unit: 'kg' %}</td>
+          </tr>
+        {%- endif -%}
+      </tbody>
+    </table>
+  {%- endif -%}
+  {%- if specs.dimension_image != blank -%}
+    {%- assign drawing = specs.dimension_image.value -%}
+    {%- if drawing.preview_image -%}
+      {%- assign drawing = drawing.preview_image -%}
+    {%- endif -%}
+    <figure class="product__drawing">
+      {{
+        drawing
+        | image_url: width: 1400
+        | image_tag:
+          widths: '600, 900, 1200, 1400',
+          sizes: '(min-width: 990px) 40vw, 100vw',
+          loading: 'lazy',
+          alt: drawing.alt,
+          class: 'product__drawing-img'
+      }}
+      <figcaption class="visually-hidden">{{ 'products.specs.drawing' | t }}</figcaption>
+    </figure>
+  {%- endif -%}
+{%- elsif group == 'materials' -%}
+  {%- if specs.material != blank or specs.finish != blank or specs.indoor_outdoor != blank -%}
+    <table class="spec-table">
+      <tbody>
+        {%- if specs.material != blank -%}
+          <tr>
+            <th scope="row">{{ 'products.specs.material' | t }}</th>
+            <td>{% render 'metafield-value', mf: specs.material %}</td>
+          </tr>
+        {%- endif -%}
+        {%- if specs.finish != blank -%}
+          <tr>
+            <th scope="row">{{ 'products.specs.finish' | t }}</th>
+            <td>{% render 'metafield-value', mf: specs.finish %}</td>
+          </tr>
+        {%- endif -%}
+        {%- if specs.indoor_outdoor != blank -%}
+          {%- liquid
+            assign usage = specs.indoor_outdoor.value | downcase | strip | replace: ' ', '-' | replace: '/', '-'
+            case usage
+              when 'indoor'
+                assign usage_label = 'products.specs.usage_indoor' | t
+              when 'outdoor'
+                assign usage_label = 'products.specs.usage_outdoor' | t
+              when 'indoor-outdoor', 'both', 'outdoor-indoor'
+                assign usage_label = 'products.specs.usage_both' | t
+              else
+                assign usage_label = specs.indoor_outdoor | metafield_text
+            endcase
+          -%}
+          <tr>
+            <th scope="row">{{ 'products.specs.indoor_outdoor' | t }}</th>
+            <td>{{ usage_label }}</td>
+          </tr>
+        {%- endif -%}
+      </tbody>
+    </table>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Prints a spec metafield in a readable, localized way.
+  - mf: metafield
+  - unit: locale unit key for plain numbers ('cm' | 'kg'), optional
+  Supports number_integer / number_decimal (+ unit), dimension, weight and text types.
+{%- endcomment -%}
+{%- liquid
+  assign mf_type = mf.type | default: ''
+  assign unit_label = ''
+  if mf_type contains 'number'
+    assign num = mf.value | round: 1 | append: '' | remove: '.0'
+    if unit != blank
+      assign unit_key = 'products.units.' | append: unit
+      assign unit_label = unit_key | t
+    endif
+  elsif mf_type == 'dimension' or mf_type == 'weight' or mf_type == 'volume'
+    assign num = mf.value.value | round: 1 | append: '' | remove: '.0'
+    assign unit_key = 'products.units.' | append: mf.value.unit
+    assign unit_label = unit_key | t
+  else
+    assign num = mf | metafield_text
+  endif
+-%}
+{{- num -}}
+{%- if unit_label != blank %} {{ unit_label }}{% endif -%}

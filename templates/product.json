@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "line": { "type": "line", "settings": {} },
+        "title": { "type": "title", "settings": {} },
+        "dimensions_summary": { "type": "dimensions_summary", "settings": {} },
+        "price": { "type": "price", "settings": { "show_tax_note": true } },
+        "installments": {
+          "type": "installments",
+          "settings": { "text": "<p>עד 12 תשלומים ללא ריבית</p>" }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": { "picker_type": "button", "update_url": true }
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": { "in_stock_text": "", "low_stock_threshold": 3, "show_lead_time": true }
+        },
+        "quantity": { "type": "quantity", "settings": {} },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "note": "משלוח חינם עד הבית · ללא צורך בהתקנה"
+          }
+        },
+        "custom_measure": {
+          "type": "custom_measure",
+          "settings": {
+            "heading": "רוצים את זה במידה אחרת?",
+            "text": "נייצר עבורכם במידות, בצבע ובתצורה שמתאימים לחלל.",
+            "link_label": "לעיצוב בהתאמה אישית",
+            "link": "shopify://pages/custom"
+          }
+        },
+        "tab_description": {
+          "type": "collapsible_tab",
+          "settings": { "tab_type": "description", "heading": "", "content": "", "open": true }
+        },
+        "tab_dimensions": {
+          "type": "collapsible_tab",
+          "settings": { "tab_type": "dimensions", "heading": "", "content": "", "open": false }
+        },
+        "tab_materials": {
+          "type": "collapsible_tab",
+          "settings": {
+            "tab_type": "materials",
+            "heading": "",
+            "content": "<p>אלומיניום בצביעה אלקטרוסטטית בתנור. עמיד לשמש, ללחות ולשימוש יומיומי.</p>",
+            "open": false
+          }
+        },
+        "tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "tab_type": "shipping",
+            "heading": "",
+            "content": "<p>משלוח חינם לכל הארץ, עד הבית. המוצר מגיע מורכב ומוכן לשימוש, ללא צורך בהתקנה. נציג יתאם איתכם מועד מסירה.</p>",
+            "open": false
+          }
+        },
+        "tab_care": {
+          "type": "collapsible_tab",
+          "settings": {
+            "tab_type": "care",
+            "heading": "",
+            "content": "<p>ניקוי במטלית לחה ומים עם סבון עדין. אין להשתמש בחומרים שוחקים או בממיסים.</p>",
+            "open": false
+          }
+        },
+        "tab_warranty": {
+          "type": "collapsible_tab",
+          "settings": {
+            "tab_type": "warranty",
+            "heading": "",
+            "content": "<p>אחריות על השלד והצביעה. פרטים מלאים בדף האחריות.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "line",
+        "title",
+        "dimensions_summary",
+        "price",
+        "installments",
+        "variant_picker",
+        "inventory",
+        "quantity",
+        "buy_buttons",
+        "custom_measure",
+        "tab_description",
+        "tab_dimensions",
+        "tab_materials",
+        "tab_shipping",
+        "tab_care",
+        "tab_warranty"
+      ],
+      "settings": { "media_ratio": "portrait", "sticky_atc": true }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "source": "line",
+        "eyebrow": "MORE FROM THE LINE",
+        "heading": "אולי יעניין אותך",
+        "heading_line": "עוד מ-[line]",
+        "products_to_show": 4,
+        "columns_desktop": 4
+      }
+    }
+  },
+  "order": ["main", "related"]
+}
